@@ -1,0 +1,2855 @@
+{
+ "name": "雾海诸岛（自制大世界书）",
+ "entries": {
+  "0": {
+   "uid": 0,
+   "key": [
+    "地点000",
+    "place000"
+   ],
+   "keysecondary": [],
+   "comment": "地点000",
+   "content": "地点000 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点001，渡船每日往返。",
+   "constant": true,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 100,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "1": {
+   "uid": 1,
+   "key": [
+    "地点001",
+    "place001"
+   ],
+   "keysecondary": [],
+   "comment": "地点001",
+   "content": "地点001 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点002，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 99,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "2": {
+   "uid": 2,
+   "key": [
+    "地点002",
+    "place002"
+   ],
+   "keysecondary": [],
+   "comment": "地点002",
+   "content": "地点002 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点003，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 98,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "3": {
+   "uid": 3,
+   "key": [
+    "地点003",
+    "place003"
+   ],
+   "keysecondary": [],
+   "comment": "地点003",
+   "content": "地点003 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点004，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 97,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "4": {
+   "uid": 4,
+   "key": [
+    "地点004",
+    "place004"
+   ],
+   "keysecondary": [],
+   "comment": "地点004",
+   "content": "地点004 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点005，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 96,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "5": {
+   "uid": 5,
+   "key": [
+    "地点005",
+    "place005"
+   ],
+   "keysecondary": [],
+   "comment": "地点005",
+   "content": "地点005 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点006，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 95,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "6": {
+   "uid": 6,
+   "key": [
+    "地点006",
+    "place006"
+   ],
+   "keysecondary": [],
+   "comment": "地点006",
+   "content": "地点006 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点007，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 94,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "7": {
+   "uid": 7,
+   "key": [
+    "地点007",
+    "place007"
+   ],
+   "keysecondary": [],
+   "comment": "地点007",
+   "content": "地点007 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点008，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 93,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "8": {
+   "uid": 8,
+   "key": [
+    "地点008",
+    "place008"
+   ],
+   "keysecondary": [],
+   "comment": "地点008",
+   "content": "地点008 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点009，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 92,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "9": {
+   "uid": 9,
+   "key": [
+    "地点009",
+    "place009"
+   ],
+   "keysecondary": [],
+   "comment": "地点009",
+   "content": "地点009 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点010，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 91,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "10": {
+   "uid": 10,
+   "key": [
+    "地点010",
+    "place010"
+   ],
+   "keysecondary": [],
+   "comment": "地点010",
+   "content": "地点010 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点011，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 90,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "11": {
+   "uid": 11,
+   "key": [
+    "地点011",
+    "place011"
+   ],
+   "keysecondary": [],
+   "comment": "地点011",
+   "content": "地点011 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点012，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 89,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "12": {
+   "uid": 12,
+   "key": [
+    "地点012",
+    "place012"
+   ],
+   "keysecondary": [],
+   "comment": "地点012",
+   "content": "地点012 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点013，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 88,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "13": {
+   "uid": 13,
+   "key": [
+    "地点013",
+    "place013"
+   ],
+   "keysecondary": [],
+   "comment": "地点013",
+   "content": "地点013 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点014，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 87,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "14": {
+   "uid": 14,
+   "key": [
+    "地点014",
+    "place014"
+   ],
+   "keysecondary": [],
+   "comment": "地点014",
+   "content": "地点014 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点015，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 86,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "15": {
+   "uid": 15,
+   "key": [
+    "地点015",
+    "place015"
+   ],
+   "keysecondary": [],
+   "comment": "地点015",
+   "content": "地点015 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点016，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 85,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "16": {
+   "uid": 16,
+   "key": [
+    "地点016",
+    "place016"
+   ],
+   "keysecondary": [],
+   "comment": "地点016",
+   "content": "地点016 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点017，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 84,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "17": {
+   "uid": 17,
+   "key": [
+    "地点017",
+    "place017"
+   ],
+   "keysecondary": [],
+   "comment": "地点017",
+   "content": "地点017 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点018，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 83,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "18": {
+   "uid": 18,
+   "key": [
+    "地点018",
+    "place018"
+   ],
+   "keysecondary": [],
+   "comment": "地点018",
+   "content": "地点018 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点019，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 82,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "19": {
+   "uid": 19,
+   "key": [
+    "地点019",
+    "place019"
+   ],
+   "keysecondary": [],
+   "comment": "地点019",
+   "content": "地点019 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点020，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 81,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "20": {
+   "uid": 20,
+   "key": [
+    "地点020",
+    "place020"
+   ],
+   "keysecondary": [],
+   "comment": "地点020",
+   "content": "地点020 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点021，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 80,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "21": {
+   "uid": 21,
+   "key": [
+    "地点021",
+    "place021"
+   ],
+   "keysecondary": [],
+   "comment": "地点021",
+   "content": "地点021 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点022，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 79,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "22": {
+   "uid": 22,
+   "key": [
+    "地点022",
+    "place022"
+   ],
+   "keysecondary": [],
+   "comment": "地点022",
+   "content": "地点022 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点023，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 78,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "23": {
+   "uid": 23,
+   "key": [
+    "地点023",
+    "place023"
+   ],
+   "keysecondary": [],
+   "comment": "地点023",
+   "content": "地点023 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点024，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 77,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "24": {
+   "uid": 24,
+   "key": [
+    "地点024",
+    "place024"
+   ],
+   "keysecondary": [],
+   "comment": "地点024",
+   "content": "地点024 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点025，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 76,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "25": {
+   "uid": 25,
+   "key": [
+    "地点025",
+    "place025"
+   ],
+   "keysecondary": [],
+   "comment": "地点025",
+   "content": "地点025 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点026，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 75,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "26": {
+   "uid": 26,
+   "key": [
+    "地点026",
+    "place026"
+   ],
+   "keysecondary": [],
+   "comment": "地点026",
+   "content": "地点026 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点027，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 74,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "27": {
+   "uid": 27,
+   "key": [
+    "地点027",
+    "place027"
+   ],
+   "keysecondary": [],
+   "comment": "地点027",
+   "content": "地点027 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点028，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 73,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "28": {
+   "uid": 28,
+   "key": [
+    "地点028",
+    "place028"
+   ],
+   "keysecondary": [],
+   "comment": "地点028",
+   "content": "地点028 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点029，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 72,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "29": {
+   "uid": 29,
+   "key": [
+    "地点029",
+    "place029"
+   ],
+   "keysecondary": [],
+   "comment": "地点029",
+   "content": "地点029 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点030，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 71,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "30": {
+   "uid": 30,
+   "key": [
+    "地点030",
+    "place030"
+   ],
+   "keysecondary": [],
+   "comment": "地点030",
+   "content": "地点030 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点031，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 70,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "31": {
+   "uid": 31,
+   "key": [
+    "地点031",
+    "place031"
+   ],
+   "keysecondary": [],
+   "comment": "地点031",
+   "content": "地点031 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点032，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 69,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "32": {
+   "uid": 32,
+   "key": [
+    "地点032",
+    "place032"
+   ],
+   "keysecondary": [],
+   "comment": "地点032",
+   "content": "地点032 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点033，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 68,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "33": {
+   "uid": 33,
+   "key": [
+    "地点033",
+    "place033"
+   ],
+   "keysecondary": [],
+   "comment": "地点033",
+   "content": "地点033 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点034，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 67,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "34": {
+   "uid": 34,
+   "key": [
+    "地点034",
+    "place034"
+   ],
+   "keysecondary": [],
+   "comment": "地点034",
+   "content": "地点034 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点035，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 66,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "35": {
+   "uid": 35,
+   "key": [
+    "地点035",
+    "place035"
+   ],
+   "keysecondary": [],
+   "comment": "地点035",
+   "content": "地点035 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点036，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 65,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "36": {
+   "uid": 36,
+   "key": [
+    "地点036",
+    "place036"
+   ],
+   "keysecondary": [],
+   "comment": "地点036",
+   "content": "地点036 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点037，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 64,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "37": {
+   "uid": 37,
+   "key": [
+    "地点037",
+    "place037"
+   ],
+   "keysecondary": [],
+   "comment": "地点037",
+   "content": "地点037 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点038，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 63,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "38": {
+   "uid": 38,
+   "key": [
+    "地点038",
+    "place038"
+   ],
+   "keysecondary": [],
+   "comment": "地点038",
+   "content": "地点038 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点039，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 62,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "39": {
+   "uid": 39,
+   "key": [
+    "地点039",
+    "place039"
+   ],
+   "keysecondary": [],
+   "comment": "地点039",
+   "content": "地点039 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点040，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 61,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "40": {
+   "uid": 40,
+   "key": [
+    "地点040",
+    "place040"
+   ],
+   "keysecondary": [],
+   "comment": "地点040",
+   "content": "地点040 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点041，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 60,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "41": {
+   "uid": 41,
+   "key": [
+    "地点041",
+    "place041"
+   ],
+   "keysecondary": [],
+   "comment": "地点041",
+   "content": "地点041 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点042，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 59,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "42": {
+   "uid": 42,
+   "key": [
+    "地点042",
+    "place042"
+   ],
+   "keysecondary": [],
+   "comment": "地点042",
+   "content": "地点042 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点043，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 58,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "43": {
+   "uid": 43,
+   "key": [
+    "地点043",
+    "place043"
+   ],
+   "keysecondary": [],
+   "comment": "地点043",
+   "content": "地点043 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点044，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 57,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "44": {
+   "uid": 44,
+   "key": [
+    "地点044",
+    "place044"
+   ],
+   "keysecondary": [],
+   "comment": "地点044",
+   "content": "地点044 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点045，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 56,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "45": {
+   "uid": 45,
+   "key": [
+    "地点045",
+    "place045"
+   ],
+   "keysecondary": [],
+   "comment": "地点045",
+   "content": "地点045 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点046，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 55,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "46": {
+   "uid": 46,
+   "key": [
+    "地点046",
+    "place046"
+   ],
+   "keysecondary": [],
+   "comment": "地点046",
+   "content": "地点046 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点047，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 54,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "47": {
+   "uid": 47,
+   "key": [
+    "地点047",
+    "place047"
+   ],
+   "keysecondary": [],
+   "comment": "地点047",
+   "content": "地点047 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点048，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 53,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "48": {
+   "uid": 48,
+   "key": [
+    "地点048",
+    "place048"
+   ],
+   "keysecondary": [],
+   "comment": "地点048",
+   "content": "地点048 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点049，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 52,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "49": {
+   "uid": 49,
+   "key": [
+    "地点049",
+    "place049"
+   ],
+   "keysecondary": [],
+   "comment": "地点049",
+   "content": "地点049 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点050，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 51,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "50": {
+   "uid": 50,
+   "key": [
+    "地点050",
+    "place050"
+   ],
+   "keysecondary": [],
+   "comment": "地点050",
+   "content": "地点050 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点051，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 100,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "51": {
+   "uid": 51,
+   "key": [
+    "地点051",
+    "place051"
+   ],
+   "keysecondary": [],
+   "comment": "地点051",
+   "content": "地点051 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点052，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 99,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "52": {
+   "uid": 52,
+   "key": [
+    "地点052",
+    "place052"
+   ],
+   "keysecondary": [],
+   "comment": "地点052",
+   "content": "地点052 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点053，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 98,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "53": {
+   "uid": 53,
+   "key": [
+    "地点053",
+    "place053"
+   ],
+   "keysecondary": [],
+   "comment": "地点053",
+   "content": "地点053 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点054，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 97,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "54": {
+   "uid": 54,
+   "key": [
+    "地点054",
+    "place054"
+   ],
+   "keysecondary": [],
+   "comment": "地点054",
+   "content": "地点054 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点055，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 96,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "55": {
+   "uid": 55,
+   "key": [
+    "地点055",
+    "place055"
+   ],
+   "keysecondary": [],
+   "comment": "地点055",
+   "content": "地点055 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点056，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 95,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "56": {
+   "uid": 56,
+   "key": [
+    "地点056",
+    "place056"
+   ],
+   "keysecondary": [],
+   "comment": "地点056",
+   "content": "地点056 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点057，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 94,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "57": {
+   "uid": 57,
+   "key": [
+    "地点057",
+    "place057"
+   ],
+   "keysecondary": [],
+   "comment": "地点057",
+   "content": "地点057 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点058，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 93,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "58": {
+   "uid": 58,
+   "key": [
+    "地点058",
+    "place058"
+   ],
+   "keysecondary": [],
+   "comment": "地点058",
+   "content": "地点058 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点059，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 92,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "59": {
+   "uid": 59,
+   "key": [
+    "地点059",
+    "place059"
+   ],
+   "keysecondary": [],
+   "comment": "地点059",
+   "content": "地点059 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点060，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 91,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "60": {
+   "uid": 60,
+   "key": [
+    "地点060",
+    "place060"
+   ],
+   "keysecondary": [],
+   "comment": "地点060",
+   "content": "地点060 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点061，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 90,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "61": {
+   "uid": 61,
+   "key": [
+    "地点061",
+    "place061"
+   ],
+   "keysecondary": [],
+   "comment": "地点061",
+   "content": "地点061 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点062，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 89,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "62": {
+   "uid": 62,
+   "key": [
+    "地点062",
+    "place062"
+   ],
+   "keysecondary": [],
+   "comment": "地点062",
+   "content": "地点062 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点063，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 88,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "63": {
+   "uid": 63,
+   "key": [
+    "地点063",
+    "place063"
+   ],
+   "keysecondary": [],
+   "comment": "地点063",
+   "content": "地点063 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点064，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 87,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "64": {
+   "uid": 64,
+   "key": [
+    "地点064",
+    "place064"
+   ],
+   "keysecondary": [],
+   "comment": "地点064",
+   "content": "地点064 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点065，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 86,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "65": {
+   "uid": 65,
+   "key": [
+    "地点065",
+    "place065"
+   ],
+   "keysecondary": [],
+   "comment": "地点065",
+   "content": "地点065 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点066，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 85,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "66": {
+   "uid": 66,
+   "key": [
+    "地点066",
+    "place066"
+   ],
+   "keysecondary": [],
+   "comment": "地点066",
+   "content": "地点066 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点067，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 84,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "67": {
+   "uid": 67,
+   "key": [
+    "地点067",
+    "place067"
+   ],
+   "keysecondary": [],
+   "comment": "地点067",
+   "content": "地点067 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点068，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 83,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "68": {
+   "uid": 68,
+   "key": [
+    "地点068",
+    "place068"
+   ],
+   "keysecondary": [],
+   "comment": "地点068",
+   "content": "地点068 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点069，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 82,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "69": {
+   "uid": 69,
+   "key": [
+    "地点069",
+    "place069"
+   ],
+   "keysecondary": [],
+   "comment": "地点069",
+   "content": "地点069 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点070，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 81,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "70": {
+   "uid": 70,
+   "key": [
+    "地点070",
+    "place070"
+   ],
+   "keysecondary": [],
+   "comment": "地点070",
+   "content": "地点070 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点071，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 80,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "71": {
+   "uid": 71,
+   "key": [
+    "地点071",
+    "place071"
+   ],
+   "keysecondary": [],
+   "comment": "地点071",
+   "content": "地点071 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点072，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 79,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "72": {
+   "uid": 72,
+   "key": [
+    "地点072",
+    "place072"
+   ],
+   "keysecondary": [],
+   "comment": "地点072",
+   "content": "地点072 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点073，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 78,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "73": {
+   "uid": 73,
+   "key": [
+    "地点073",
+    "place073"
+   ],
+   "keysecondary": [],
+   "comment": "地点073",
+   "content": "地点073 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点074，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 77,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "74": {
+   "uid": 74,
+   "key": [
+    "地点074",
+    "place074"
+   ],
+   "keysecondary": [],
+   "comment": "地点074",
+   "content": "地点074 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点075，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 76,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "75": {
+   "uid": 75,
+   "key": [
+    "地点075",
+    "place075"
+   ],
+   "keysecondary": [],
+   "comment": "地点075",
+   "content": "地点075 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点076，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 75,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "76": {
+   "uid": 76,
+   "key": [
+    "地点076",
+    "place076"
+   ],
+   "keysecondary": [],
+   "comment": "地点076",
+   "content": "地点076 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点077，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 74,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "77": {
+   "uid": 77,
+   "key": [
+    "地点077",
+    "place077"
+   ],
+   "keysecondary": [],
+   "comment": "地点077",
+   "content": "地点077 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点078，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 73,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "78": {
+   "uid": 78,
+   "key": [
+    "地点078",
+    "place078"
+   ],
+   "keysecondary": [],
+   "comment": "地点078",
+   "content": "地点078 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点079，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 72,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "79": {
+   "uid": 79,
+   "key": [
+    "地点079",
+    "place079"
+   ],
+   "keysecondary": [],
+   "comment": "地点079",
+   "content": "地点079 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点080，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 71,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "80": {
+   "uid": 80,
+   "key": [
+    "地点080",
+    "place080"
+   ],
+   "keysecondary": [],
+   "comment": "地点080",
+   "content": "地点080 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点081，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 70,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "81": {
+   "uid": 81,
+   "key": [
+    "地点081",
+    "place081"
+   ],
+   "keysecondary": [],
+   "comment": "地点081",
+   "content": "地点081 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点082，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 69,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "82": {
+   "uid": 82,
+   "key": [
+    "地点082",
+    "place082"
+   ],
+   "keysecondary": [],
+   "comment": "地点082",
+   "content": "地点082 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点083，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 68,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "83": {
+   "uid": 83,
+   "key": [
+    "地点083",
+    "place083"
+   ],
+   "keysecondary": [],
+   "comment": "地点083",
+   "content": "地点083 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点084，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 67,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "84": {
+   "uid": 84,
+   "key": [
+    "地点084",
+    "place084"
+   ],
+   "keysecondary": [],
+   "comment": "地点084",
+   "content": "地点084 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点085，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 66,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "85": {
+   "uid": 85,
+   "key": [
+    "地点085",
+    "place085"
+   ],
+   "keysecondary": [],
+   "comment": "地点085",
+   "content": "地点085 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点086，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 65,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "86": {
+   "uid": 86,
+   "key": [
+    "地点086",
+    "place086"
+   ],
+   "keysecondary": [],
+   "comment": "地点086",
+   "content": "地点086 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点087，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 64,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "87": {
+   "uid": 87,
+   "key": [
+    "地点087",
+    "place087"
+   ],
+   "keysecondary": [],
+   "comment": "地点087",
+   "content": "地点087 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点088，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 63,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "88": {
+   "uid": 88,
+   "key": [
+    "地点088",
+    "place088"
+   ],
+   "keysecondary": [],
+   "comment": "地点088",
+   "content": "地点088 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点089，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 62,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "89": {
+   "uid": 89,
+   "key": [
+    "地点089",
+    "place089"
+   ],
+   "keysecondary": [],
+   "comment": "地点089",
+   "content": "地点089 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点090，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 61,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "90": {
+   "uid": 90,
+   "key": [
+    "地点090",
+    "place090"
+   ],
+   "keysecondary": [],
+   "comment": "地点090",
+   "content": "地点090 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点091，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 60,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "91": {
+   "uid": 91,
+   "key": [
+    "地点091",
+    "place091"
+   ],
+   "keysecondary": [],
+   "comment": "地点091",
+   "content": "地点091 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点092，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 59,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "92": {
+   "uid": 92,
+   "key": [
+    "地点092",
+    "place092"
+   ],
+   "keysecondary": [],
+   "comment": "地点092",
+   "content": "地点092 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点093，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 58,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "93": {
+   "uid": 93,
+   "key": [
+    "地点093",
+    "place093"
+   ],
+   "keysecondary": [],
+   "comment": "地点093",
+   "content": "地点093 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点094，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 57,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "94": {
+   "uid": 94,
+   "key": [
+    "地点094",
+    "place094"
+   ],
+   "keysecondary": [],
+   "comment": "地点094",
+   "content": "地点094 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点095，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 56,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "95": {
+   "uid": 95,
+   "key": [
+    "地点095",
+    "place095"
+   ],
+   "keysecondary": [],
+   "comment": "地点095",
+   "content": "地点095 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点096，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 55,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "96": {
+   "uid": 96,
+   "key": [
+    "地点096",
+    "place096"
+   ],
+   "keysecondary": [],
+   "comment": "地点096",
+   "content": "地点096 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点097，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 54,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "97": {
+   "uid": 97,
+   "key": [
+    "地点097",
+    "place097"
+   ],
+   "keysecondary": [],
+   "comment": "地点097",
+   "content": "地点097 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点098，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 53,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "98": {
+   "uid": 98,
+   "key": [
+    "地点098",
+    "place098"
+   ],
+   "keysecondary": [],
+   "comment": "地点098",
+   "content": "地点098 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点099，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 52,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "99": {
+   "uid": 99,
+   "key": [
+    "地点099",
+    "place099"
+   ],
+   "keysecondary": [],
+   "comment": "地点099",
+   "content": "地点099 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点100，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 51,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "100": {
+   "uid": 100,
+   "key": [
+    "地点100",
+    "place100"
+   ],
+   "keysecondary": [],
+   "comment": "地点100",
+   "content": "地点100 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点101，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 100,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "101": {
+   "uid": 101,
+   "key": [
+    "地点101",
+    "place101"
+   ],
+   "keysecondary": [],
+   "comment": "地点101",
+   "content": "地点101 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点102，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 99,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "102": {
+   "uid": 102,
+   "key": [
+    "地点102",
+    "place102"
+   ],
+   "keysecondary": [],
+   "comment": "地点102",
+   "content": "地点102 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点103，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 98,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "103": {
+   "uid": 103,
+   "key": [
+    "地点103",
+    "place103"
+   ],
+   "keysecondary": [],
+   "comment": "地点103",
+   "content": "地点103 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点104，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 97,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "104": {
+   "uid": 104,
+   "key": [
+    "地点104",
+    "place104"
+   ],
+   "keysecondary": [],
+   "comment": "地点104",
+   "content": "地点104 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点105，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 96,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "105": {
+   "uid": 105,
+   "key": [
+    "地点105",
+    "place105"
+   ],
+   "keysecondary": [],
+   "comment": "地点105",
+   "content": "地点105 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点106，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 95,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "106": {
+   "uid": 106,
+   "key": [
+    "地点106",
+    "place106"
+   ],
+   "keysecondary": [],
+   "comment": "地点106",
+   "content": "地点106 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点107，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 94,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "107": {
+   "uid": 107,
+   "key": [
+    "地点107",
+    "place107"
+   ],
+   "keysecondary": [],
+   "comment": "地点107",
+   "content": "地点107 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点108，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 93,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "108": {
+   "uid": 108,
+   "key": [
+    "地点108",
+    "place108"
+   ],
+   "keysecondary": [],
+   "comment": "地点108",
+   "content": "地点108 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点109，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 92,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "109": {
+   "uid": 109,
+   "key": [
+    "地点109",
+    "place109"
+   ],
+   "keysecondary": [],
+   "comment": "地点109",
+   "content": "地点109 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点110，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 91,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "110": {
+   "uid": 110,
+   "key": [
+    "地点110",
+    "place110"
+   ],
+   "keysecondary": [],
+   "comment": "地点110",
+   "content": "地点110 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点111，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 90,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "111": {
+   "uid": 111,
+   "key": [
+    "地点111",
+    "place111"
+   ],
+   "keysecondary": [],
+   "comment": "地点111",
+   "content": "地点111 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点112，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 89,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "112": {
+   "uid": 112,
+   "key": [
+    "地点112",
+    "place112"
+   ],
+   "keysecondary": [],
+   "comment": "地点112",
+   "content": "地点112 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点113，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 88,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "113": {
+   "uid": 113,
+   "key": [
+    "地点113",
+    "place113"
+   ],
+   "keysecondary": [],
+   "comment": "地点113",
+   "content": "地点113 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点114，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 87,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "114": {
+   "uid": 114,
+   "key": [
+    "地点114",
+    "place114"
+   ],
+   "keysecondary": [],
+   "comment": "地点114",
+   "content": "地点114 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点115，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 86,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "115": {
+   "uid": 115,
+   "key": [
+    "地点115",
+    "place115"
+   ],
+   "keysecondary": [],
+   "comment": "地点115",
+   "content": "地点115 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点116，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 85,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "116": {
+   "uid": 116,
+   "key": [
+    "地点116",
+    "place116"
+   ],
+   "keysecondary": [],
+   "comment": "地点116",
+   "content": "地点116 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点117，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 84,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "117": {
+   "uid": 117,
+   "key": [
+    "地点117",
+    "place117"
+   ],
+   "keysecondary": [],
+   "comment": "地点117",
+   "content": "地点117 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点118，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 83,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "118": {
+   "uid": 118,
+   "key": [
+    "地点118",
+    "place118"
+   ],
+   "keysecondary": [],
+   "comment": "地点118",
+   "content": "地点118 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点119，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 82,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "119": {
+   "uid": 119,
+   "key": [
+    "地点119",
+    "place119"
+   ],
+   "keysecondary": [],
+   "comment": "地点119",
+   "content": "地点119 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点120，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 81,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "120": {
+   "uid": 120,
+   "key": [
+    "地点120",
+    "place120"
+   ],
+   "keysecondary": [],
+   "comment": "地点120",
+   "content": "地点120 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点121，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 80,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "121": {
+   "uid": 121,
+   "key": [
+    "地点121",
+    "place121"
+   ],
+   "keysecondary": [],
+   "comment": "地点121",
+   "content": "地点121 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点122，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 79,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "122": {
+   "uid": 122,
+   "key": [
+    "地点122",
+    "place122"
+   ],
+   "keysecondary": [],
+   "comment": "地点122",
+   "content": "地点122 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点123，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 78,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "123": {
+   "uid": 123,
+   "key": [
+    "地点123",
+    "place123"
+   ],
+   "keysecondary": [],
+   "comment": "地点123",
+   "content": "地点123 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点124，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 77,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "124": {
+   "uid": 124,
+   "key": [
+    "地点124",
+    "place124"
+   ],
+   "keysecondary": [],
+   "comment": "地点124",
+   "content": "地点124 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点125，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 76,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "125": {
+   "uid": 125,
+   "key": [
+    "地点125",
+    "place125"
+   ],
+   "keysecondary": [],
+   "comment": "地点125",
+   "content": "地点125 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点126，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 75,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "126": {
+   "uid": 126,
+   "key": [
+    "地点126",
+    "place126"
+   ],
+   "keysecondary": [],
+   "comment": "地点126",
+   "content": "地点126 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点127，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 74,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "127": {
+   "uid": 127,
+   "key": [
+    "地点127",
+    "place127"
+   ],
+   "keysecondary": [],
+   "comment": "地点127",
+   "content": "地点127 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点128，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 73,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "128": {
+   "uid": 128,
+   "key": [
+    "地点128",
+    "place128"
+   ],
+   "keysecondary": [],
+   "comment": "地点128",
+   "content": "地点128 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点129，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 72,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "129": {
+   "uid": 129,
+   "key": [
+    "地点129",
+    "place129"
+   ],
+   "keysecondary": [],
+   "comment": "地点129",
+   "content": "地点129 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点130，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 71,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "130": {
+   "uid": 130,
+   "key": [
+    "地点130",
+    "place130"
+   ],
+   "keysecondary": [],
+   "comment": "地点130",
+   "content": "地点130 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点131，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 70,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "131": {
+   "uid": 131,
+   "key": [
+    "地点131",
+    "place131"
+   ],
+   "keysecondary": [],
+   "comment": "地点131",
+   "content": "地点131 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点132，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 69,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "132": {
+   "uid": 132,
+   "key": [
+    "地点132",
+    "place132"
+   ],
+   "keysecondary": [],
+   "comment": "地点132",
+   "content": "地点132 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点133，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 68,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "133": {
+   "uid": 133,
+   "key": [
+    "地点133",
+    "place133"
+   ],
+   "keysecondary": [],
+   "comment": "地点133",
+   "content": "地点133 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点134，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 67,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "134": {
+   "uid": 134,
+   "key": [
+    "地点134",
+    "place134"
+   ],
+   "keysecondary": [],
+   "comment": "地点134",
+   "content": "地点134 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点135，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 66,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "135": {
+   "uid": 135,
+   "key": [
+    "地点135",
+    "place135"
+   ],
+   "keysecondary": [],
+   "comment": "地点135",
+   "content": "地点135 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点136，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 65,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "136": {
+   "uid": 136,
+   "key": [
+    "地点136",
+    "place136"
+   ],
+   "keysecondary": [],
+   "comment": "地点136",
+   "content": "地点136 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点137，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 64,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "137": {
+   "uid": 137,
+   "key": [
+    "地点137",
+    "place137"
+   ],
+   "keysecondary": [],
+   "comment": "地点137",
+   "content": "地点137 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点138，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 63,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "138": {
+   "uid": 138,
+   "key": [
+    "地点138",
+    "place138"
+   ],
+   "keysecondary": [],
+   "comment": "地点138",
+   "content": "地点138 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点139，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 62,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "139": {
+   "uid": 139,
+   "key": [
+    "地点139",
+    "place139"
+   ],
+   "keysecondary": [],
+   "comment": "地点139",
+   "content": "地点139 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点140，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 61,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "140": {
+   "uid": 140,
+   "key": [
+    "地点140",
+    "place140"
+   ],
+   "keysecondary": [],
+   "comment": "地点140",
+   "content": "地点140 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点141，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 60,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "141": {
+   "uid": 141,
+   "key": [
+    "地点141",
+    "place141"
+   ],
+   "keysecondary": [],
+   "comment": "地点141",
+   "content": "地点141 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点142，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 59,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "142": {
+   "uid": 142,
+   "key": [
+    "地点142",
+    "place142"
+   ],
+   "keysecondary": [],
+   "comment": "地点142",
+   "content": "地点142 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点143，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 58,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "143": {
+   "uid": 143,
+   "key": [
+    "地点143",
+    "place143"
+   ],
+   "keysecondary": [],
+   "comment": "地点143",
+   "content": "地点143 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点144，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 57,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "144": {
+   "uid": 144,
+   "key": [
+    "地点144",
+    "place144"
+   ],
+   "keysecondary": [],
+   "comment": "地点144",
+   "content": "地点144 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点145，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 56,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "145": {
+   "uid": 145,
+   "key": [
+    "地点145",
+    "place145"
+   ],
+   "keysecondary": [],
+   "comment": "地点145",
+   "content": "地点145 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点146，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 55,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "146": {
+   "uid": 146,
+   "key": [
+    "地点146",
+    "place146"
+   ],
+   "keysecondary": [],
+   "comment": "地点146",
+   "content": "地点146 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点147，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 54,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "147": {
+   "uid": 147,
+   "key": [
+    "地点147",
+    "place147"
+   ],
+   "keysecondary": [],
+   "comment": "地点147",
+   "content": "地点147 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点148，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 53,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "148": {
+   "uid": 148,
+   "key": [
+    "地点148",
+    "place148"
+   ],
+   "keysecondary": [],
+   "comment": "地点148",
+   "content": "地点148 是雾海诸岛之一，盛产雾盐与夜光藻。 它的邻岛是地点149，渡船每日往返。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 52,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  },
+  "149": {
+   "uid": 149,
+   "key": [
+    "地点149",
+    "place149"
+   ],
+   "keysecondary": [],
+   "comment": "地点149",
+   "content": "地点149 是雾海诸岛之一，盛产雾盐与夜光藻。 它是航线的终点。",
+   "constant": false,
+   "selective": false,
+   "selectiveLogic": 0,
+   "order": 51,
+   "position": 0,
+   "disable": false,
+   "extensions": {
+    "source": "self-made-large-fixture"
+   }
+  }
+ }
+}

@@ -34,4 +34,4 @@ Rally 是 agent 底座，本包是其工作面插件。Rally 本体只新增三�
 
 ## 状态
 
-一期建设中。当前为骨架与架构文档，无实现代码。
+一期已实现：compat 导入导出 + engine 组装引擎 + 预览，真实样本（MIT 社区世界书入库、ST 官方默认卡本地验证）往返无损，样本来源见 `compat/fixtures/SOURCES.md`。

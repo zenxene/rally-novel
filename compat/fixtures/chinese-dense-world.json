@@ -1,0 +1,489 @@
+{
+ "name": "中文密集世界书（自制）",
+ "scan_depth": 4,
+ "token_budget": 2048,
+ "recursive_scanning": true,
+ "extensions": {},
+ "entries": [
+  {
+   "id": 0,
+   "keys": [
+    "青冥宗"
+   ],
+   "secondary_keys": [],
+   "comment": "青冥宗-0",
+   "content": "青冥宗：剑修宗门。这是第0条中文设定，用于密集关键词触发测试，提及青冥宗时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 100,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 1,
+   "keys": [
+    "雾海"
+   ],
+   "secondary_keys": [],
+   "comment": "雾海-0",
+   "content": "雾海：终年雾气。这是第1条中文设定，用于密集关键词触发测试，提及雾海时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 99,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 2,
+   "keys": [
+    "夜光藻"
+   ],
+   "secondary_keys": [],
+   "comment": "夜光藻-0",
+   "content": "夜光藻：发光海藻。这是第2条中文设定，用于密集关键词触发测试，提及夜光藻时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 98,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 3,
+   "keys": [
+    "雾盐"
+   ],
+   "secondary_keys": [],
+   "comment": "雾盐-0",
+   "content": "雾盐：白色盐晶。这是第3条中文设定，用于密集关键词触发测试，提及雾盐时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 97,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 4,
+   "keys": [
+    "渡船"
+   ],
+   "secondary_keys": [],
+   "comment": "渡船-0",
+   "content": "渡船：跨岛船只。这是第4条中文设定，用于密集关键词触发测试，提及渡船时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 96,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 5,
+   "keys": [
+    "守塔人"
+   ],
+   "secondary_keys": [],
+   "comment": "守塔人-0",
+   "content": "守塔人：灯塔看守。这是第5条中文设定，用于密集关键词触发测试，提及守塔人时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 95,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 6,
+   "keys": [
+    "长明灯"
+   ],
+   "secondary_keys": [],
+   "comment": "长明灯-0",
+   "content": "长明灯：不灭灯火。这是第6条中文设定，用于密集关键词触发测试，提及长明灯时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 94,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 7,
+   "keys": [
+    "潮汐"
+   ],
+   "secondary_keys": [],
+   "comment": "潮汐-0",
+   "content": "潮汐：海水涨落。这是第7条中文设定，用于密集关键词触发测试，提及潮汐时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 93,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 8,
+   "keys": [
+    "灵气"
+   ],
+   "secondary_keys": [],
+   "comment": "灵气-0",
+   "content": "灵气：天地灵气。这是第8条中文设定，用于密集关键词触发测试，提及灵气时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 92,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 9,
+   "keys": [
+    "禁地"
+   ],
+   "secondary_keys": [],
+   "comment": "禁地-0",
+   "content": "禁地：封印之地。这是第9条中文设定，用于密集关键词触发测试，提及禁地时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 91,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 10,
+   "keys": [
+    "青冥宗"
+   ],
+   "secondary_keys": [],
+   "comment": "青冥宗-1",
+   "content": "青冥宗：剑修宗门。这是第10条中文设定，用于密集关键词触发测试，提及青冥宗时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 90,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 11,
+   "keys": [
+    "雾海"
+   ],
+   "secondary_keys": [],
+   "comment": "雾海-1",
+   "content": "雾海：终年雾气。这是第11条中文设定，用于密集关键词触发测试，提及雾海时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 89,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 12,
+   "keys": [
+    "夜光藻"
+   ],
+   "secondary_keys": [],
+   "comment": "夜光藻-1",
+   "content": "夜光藻：发光海藻。这是第12条中文设定，用于密集关键词触发测试，提及夜光藻时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 88,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 13,
+   "keys": [
+    "雾盐"
+   ],
+   "secondary_keys": [],
+   "comment": "雾盐-1",
+   "content": "雾盐：白色盐晶。这是第13条中文设定，用于密集关键词触发测试，提及雾盐时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 87,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 14,
+   "keys": [
+    "渡船"
+   ],
+   "secondary_keys": [],
+   "comment": "渡船-1",
+   "content": "渡船：跨岛船只。这是第14条中文设定，用于密集关键词触发测试，提及渡船时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 86,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 15,
+   "keys": [
+    "守塔人"
+   ],
+   "secondary_keys": [],
+   "comment": "守塔人-1",
+   "content": "守塔人：灯塔看守。这是第15条中文设定，用于密集关键词触发测试，提及守塔人时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 85,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 16,
+   "keys": [
+    "长明灯"
+   ],
+   "secondary_keys": [],
+   "comment": "长明灯-1",
+   "content": "长明灯：不灭灯火。这是第16条中文设定，用于密集关键词触发测试，提及长明灯时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 84,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 17,
+   "keys": [
+    "潮汐"
+   ],
+   "secondary_keys": [],
+   "comment": "潮汐-1",
+   "content": "潮汐：海水涨落。这是第17条中文设定，用于密集关键词触发测试，提及潮汐时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 83,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 18,
+   "keys": [
+    "灵气"
+   ],
+   "secondary_keys": [],
+   "comment": "灵气-1",
+   "content": "灵气：天地灵气。这是第18条中文设定，用于密集关键词触发测试，提及灵气时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 82,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 19,
+   "keys": [
+    "禁地"
+   ],
+   "secondary_keys": [],
+   "comment": "禁地-1",
+   "content": "禁地：封印之地。这是第19条中文设定，用于密集关键词触发测试，提及禁地时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 81,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 20,
+   "keys": [
+    "青冥宗"
+   ],
+   "secondary_keys": [],
+   "comment": "青冥宗-2",
+   "content": "青冥宗：剑修宗门。这是第20条中文设定，用于密集关键词触发测试，提及青冥宗时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 80,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 21,
+   "keys": [
+    "雾海"
+   ],
+   "secondary_keys": [],
+   "comment": "雾海-2",
+   "content": "雾海：终年雾气。这是第21条中文设定，用于密集关键词触发测试，提及雾海时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 79,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 22,
+   "keys": [
+    "夜光藻"
+   ],
+   "secondary_keys": [],
+   "comment": "夜光藻-2",
+   "content": "夜光藻：发光海藻。这是第22条中文设定，用于密集关键词触发测试，提及夜光藻时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 78,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 23,
+   "keys": [
+    "雾盐"
+   ],
+   "secondary_keys": [],
+   "comment": "雾盐-2",
+   "content": "雾盐：白色盐晶。这是第23条中文设定，用于密集关键词触发测试，提及雾盐时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 77,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 24,
+   "keys": [
+    "渡船"
+   ],
+   "secondary_keys": [],
+   "comment": "渡船-2",
+   "content": "渡船：跨岛船只。这是第24条中文设定，用于密集关键词触发测试，提及渡船时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 76,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 25,
+   "keys": [
+    "守塔人"
+   ],
+   "secondary_keys": [],
+   "comment": "守塔人-2",
+   "content": "守塔人：灯塔看守。这是第25条中文设定，用于密集关键词触发测试，提及守塔人时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 75,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 26,
+   "keys": [
+    "长明灯"
+   ],
+   "secondary_keys": [],
+   "comment": "长明灯-2",
+   "content": "长明灯：不灭灯火。这是第26条中文设定，用于密集关键词触发测试，提及长明灯时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 74,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 27,
+   "keys": [
+    "潮汐"
+   ],
+   "secondary_keys": [],
+   "comment": "潮汐-2",
+   "content": "潮汐：海水涨落。这是第27条中文设定，用于密集关键词触发测试，提及潮汐时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 73,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 28,
+   "keys": [
+    "灵气"
+   ],
+   "secondary_keys": [],
+   "comment": "灵气-2",
+   "content": "灵气：天地灵气。这是第28条中文设定，用于密集关键词触发测试，提及灵气时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 72,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  },
+  {
+   "id": 29,
+   "keys": [
+    "禁地"
+   ],
+   "secondary_keys": [],
+   "comment": "禁地-2",
+   "content": "禁地：封印之地。这是第29条中文设定，用于密集关键词触发测试，提及禁地时注入。",
+   "constant": false,
+   "selective": false,
+   "insertion_order": 71,
+   "enabled": true,
+   "position": "before_char",
+   "use_regex": true,
+   "extensions": {}
+  }
+ ]
+}

@@ -59,10 +59,13 @@ function normalizeEntry(rawEntry: unknown, index: number): WorldEntry {
   const nameValue = pick(raw, ["name", "comment"]);
   const disableValue = pick(raw, ["disable", "disabled"]);
   const enabledValue = raw.enabled;
-  const scanDepth = toNumberOrUndefined(pick(raw, ["scanDepth", "scan_depth"]));
+  // ST character_book 形态把 selectiveLogic/case_sensitive/scan_depth 放在条目 extensions 里
+  // （官方默认卡实测），顶层缺失时从 extensions 兜底读，否则副键逻辑会被静默忽略。
+  const ext = isPlainObject(raw.extensions) ? raw.extensions : {};
+  const scanDepth = toNumberOrUndefined(pick(raw, ["scanDepth", "scan_depth"]) ?? pick(ext, ["scanDepth", "scan_depth"]));
   const priority = toNumberOrUndefined(raw.priority);
   const insertionOrder = toNumberOrUndefined(pick(raw, ["insertion_order", "order", "insertionOrder"]));
-  const selectiveLogic = pick(raw, ["selectiveLogic", "selective_logic"]);
+  const selectiveLogic = pick(raw, ["selectiveLogic", "selective_logic"]) ?? pick(ext, ["selectiveLogic", "selective_logic"]);
   const position = pick(raw, ["position"]);
 
   const entry: WorldEntry = {
@@ -76,7 +79,7 @@ function normalizeEntry(rawEntry: unknown, index: number): WorldEntry {
     enabled: enabledValue !== undefined ? toBoolean(enabledValue, true) : disableValue !== undefined ? !toBoolean(disableValue, false) : true,
     insertionOrder: insertionOrder ?? 100,
     position: typeof position === "string" || typeof position === "number" ? position : 0,
-    caseSensitive: toBoolean(pick(raw, ["caseSensitive", "case_sensitive"]), false),
+    caseSensitive: toBoolean(pick(raw, ["caseSensitive", "case_sensitive"]) ?? pick(ext, ["caseSensitive", "case_sensitive"]), false),
     extensions: isPlainObject(raw.extensions) ? deepClone(raw.extensions) : {},
     raw,
   };
@@ -141,7 +144,10 @@ export function normalizeWorldBook(input: object): WorldBook {
 function writeBack(target: Record<string, any>, aliases: string[], canonical: string, value: any, defaultValue?: any): void {
   const present = aliases.filter((alias) => alias in target);
   if (present.length === 0) {
-    if (value !== undefined) target[canonical] = deepClone(value);
+    // 原条目没有这个字段且规范化值就是默认值时不注入新键：
+    // 真实卡（ST character_book / 社区世界书）普遍省略 selectiveLogic/caseSensitive 等，
+    // 注入默认值会让导出与原文件不等，破坏往返无损。
+    if (value !== undefined && value !== defaultValue) target[canonical] = deepClone(value);
     return;
   }
   // raw 为 null 且规范化值就是默认值（如 ST 的 scanDepth/caseSensitive: null）时保留 null，往返无损；
@@ -156,8 +162,28 @@ function writeBack(target: Record<string, any>, aliases: string[], canonical: st
   for (const alias of present) target[alias] = deepClone(value);
 }
 
+/**
+ * 同 writeBack，但顶层无此字段而 extensions 里有时（ST character_book 形态），
+ * 写回 extensions 的原键，不在顶层注入重复字段。
+ */
+function writeBackExtAware(target: Record<string, any>, aliases: string[], canonical: string, value: any, defaultValue?: any): void {
+  const topPresent = aliases.some((alias) => alias in target);
+  const ext = isPlainObject(target.extensions) ? target.extensions : null;
+  if (!topPresent && ext && aliases.some((alias) => alias in ext)) {
+    for (const alias of aliases) {
+      if (alias in ext && ext[alias] !== null && value !== undefined) ext[alias] = deepClone(value);
+    }
+    return;
+  }
+  writeBack(target, aliases, canonical, value, defaultValue);
+}
+
 function exportEntry(entry: WorldEntry): Record<string, any> {
   const out: Record<string, any> = isPlainObject(entry.raw) ? deepClone(entry.raw) : {};
+  // 先同步 extensions，后面的 writeBackExtAware 才能把规范化字段写回 extensions 原键
+  if (isPlainObject(entry.extensions) && (Object.keys(entry.extensions).length > 0 || ("extensions" in out && out.extensions !== null))) {
+    out.extensions = deepClone(entry.extensions);
+  }
 
   // id：raw 有 uid 写 uid（数值 id 还原为数值），有 id 写 id；都没有时数值 id 写 uid，否则写 id
   if ("uid" in out || "id" in out) {
@@ -173,22 +199,19 @@ function exportEntry(entry: WorldEntry): Record<string, any> {
   writeBack(out, ["keys", "key"], "key", entry.keys);
   writeBack(out, ["secondary_keys", "secondaryKeys", "keysecondary", "keySecondary"], "keysecondary", entry.secondaryKeys);
   writeBack(out, ["selective"], "selective", entry.selective, false);
-  writeBack(out, ["selectiveLogic", "selective_logic"], "selectiveLogic", entry.selectiveLogic, 0);
+  writeBackExtAware(out, ["selectiveLogic", "selective_logic"], "selectiveLogic", entry.selectiveLogic, 0);
   writeBack(out, ["content"], "content", entry.content, "");
   writeBack(out, ["constant"], "constant", entry.constant, false);
   // enabled 与 disable 互为反义：raw 有哪个同步哪个（null 且为默认启用时保留 null）；都没有写 ST 的 disable
   if ("enabled" in out && !(out.enabled === null && entry.enabled)) out.enabled = entry.enabled;
   if ("disable" in out && !(out.disable === null && entry.enabled)) out.disable = !entry.enabled;
   if ("disabled" in out && !(out.disabled === null && entry.enabled)) out.disabled = !entry.enabled;
-  if (!("enabled" in out) && !("disable" in out) && !("disabled" in out)) out.disable = !entry.enabled;
+  if (!("enabled" in out) && !("disable" in out) && !("disabled" in out) && !entry.enabled) out.disable = true;
   writeBack(out, ["insertion_order", "order", "insertionOrder"], "order", entry.insertionOrder, 100);
   writeBack(out, ["position"], "position", entry.position, 0);
-  writeBack(out, ["caseSensitive", "case_sensitive"], "caseSensitive", entry.caseSensitive, false);
-  writeBack(out, ["scanDepth", "scan_depth"], "scanDepth", entry.scanDepth);
+  writeBackExtAware(out, ["caseSensitive", "case_sensitive"], "caseSensitive", entry.caseSensitive, false);
+  writeBackExtAware(out, ["scanDepth", "scan_depth"], "scanDepth", entry.scanDepth);
   writeBack(out, ["priority"], "priority", entry.priority);
-  if (isPlainObject(entry.extensions) && (Object.keys(entry.extensions).length > 0 || ("extensions" in out && out.extensions !== null))) {
-    out.extensions = deepClone(entry.extensions);
-  }
   return out;
 }
 
@@ -209,6 +232,17 @@ export function exportWorldBook(book: WorldBook): object {
   if (isPlainObject(book.extensions) && (Object.keys(book.extensions).length > 0 || ("extensions" in out && out.extensions !== null))) {
     out.extensions = deepClone(book.extensions);
   }
-  out.entries = book.entries.map((entry) => exportEntry(entry));
+  const exported = book.entries.map((entry) => exportEntry(entry));
+  // 保留原形态：ST 导出是 entries 对象字典，character_book 是数组；
+  // 形态互转虽都能被酒馆导入，但往返无损要求原样还原。
+  if (isPlainObject(book.raw?.entries)) {
+    const dict: Record<string, any> = {};
+    book.entries.forEach((entry, i) => {
+      dict[entry.id] = exported[i];
+    });
+    out.entries = dict;
+  } else {
+    out.entries = exported;
+  }
   return out;
 }
