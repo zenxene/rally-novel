@@ -34,4 +34,4 @@ Rally 是 agent 底座，本包是其工作面插件。Rally 本体只新增三�
 
 ## 状态
 
-一期已实现：compat 导入导出 + engine 组装引擎 + 预览，真实样本（MIT 社区世界书入库、ST 官方默认卡本地验证）往返无损，样本来源见 `compat/fixtures/SOURCES.md`。
+一期已实现：compat 导入导出 + engine 组装引擎 + 预览，真实样本往返无损。二期已实现（tools）：纯文本项目模型（一章一 Markdown + bible/ + 台账 JSON）、台账/大纲/滚动摘要、写前 brief、写后 commit 提议与 canon 门禁（未批准不落盘）、一致性审查；连写 5 章端到端测试通过。surface 仅接口定义与最小原型模型，Rally 三接口尚不存在、未接入。
