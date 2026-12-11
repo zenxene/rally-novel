@@ -1,0 +1,1 @@
+{"description":"Rally 小说写作工作面插件包：酒馆生态兼容、上下文组装、一致性状态、写作流程","devDependencies":{"typescript":"^5"},"engines":{"node":">=22.18"},"name":"rally-novel","private":true,"scripts":{"build":"tsc","demo":"node examples/demo.ts","test":"node --test \"test/*.test.ts\""},"type":"module","version":"0.1.0"}
