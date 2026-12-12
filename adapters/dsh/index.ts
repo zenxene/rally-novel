@@ -12,9 +12,16 @@
 //   commit canon gate -> ctx.approval.request({agent, toolName, reason}),
 //     only the `allowed-once` outcome enters canon; no approval service or
 //     no calling agent means refuse (canon authority belongs to the human)
+//   config -> exported `Config` (interface + same-named Schemastery schema,
+//     the dsh plugin convention): the loader validates the cordis.yml /
+//     bundle-patch `config:` block against it and fills defaults before
+//     apply runs, so a plain install loads with no code changes.
+//     @deepseek-ai/schemastery is this adapter layer's only dependency;
+//     the logic layer (compat/engine/tools/skills) stays zero-dependency.
 // The right-sidebar tab surface is a separate client plugin
 // (@deepseek-ai/dsh-client-ui-sidebar-right, ctx.sidebarRightTabs) and is
 // not part of this host adapter.
+import Schema from "@deepseek-ai/schemastery";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,14 +35,34 @@ import type { DshContext, DshSkillRegistration, DshToolDefinition } from "./type
 
 export type { DshApproval, DshApprovalOutcome, DshContext, DshSkillRegistration, DshToolDefinition, DshToolExec } from "./types.ts";
 
-export interface DshAdapterOptions {
-  /** Novel project directory; or inject an already-loaded project via getProject (tests / host-managed). */
-  projectDir?: string;
-  getProject?: () => NovelProject;
-  /** World book assembly budget (tokens), default 2048. */
-  worldBudgetTokens?: number;
+/**
+ * Plugin configuration contract (cordis.yml / bundle patch `config:` block).
+ * Every field has a default, so installing the bundle and enabling it with
+ * no config at all still loads; point `projectDir` at a real novel project
+ * before calling the tools.
+ */
+export interface Config {
+  /** Novel project directory (plain-text project: one Markdown file per chapter + bible/ + ledger JSON). */
+  projectDir: string;
+  /** World book assembly budget (tokens). */
+  worldBudgetTokens: number;
   /** Override the skills directory (defaults to this package's skills/). */
   skillsDir?: string;
+}
+
+export const Config: Schema<Partial<Config>, Config> = Schema.object({
+  projectDir: Schema.string().default("./novel-project")
+    .description("Novel project directory (one Markdown file per chapter + bible/ + ledger JSON)"),
+  worldBudgetTokens: Schema.number().min(1).step(1).default(2048)
+    .description("World book assembly budget in tokens; overflow drops are reported explicitly"),
+  skillsDir: Schema.string()
+    .description("Override the bundled skills directory (defaults to this package's skills/)"),
+});
+
+/** Programmatic options: the serializable Config plus host/test injection. */
+export interface DshAdapterOptions extends Partial<Config> {
+  /** Inject an already-loaded project instead of loading projectDir (tests / host-managed); not settable from cordis.yml. */
+  getProject?: () => NovelProject;
 }
 
 /** Skills manifest: paths are relative to the package root. */
@@ -207,8 +234,13 @@ export function createDshAdapter(opts: DshAdapterOptions) {
 /** Cordis plugin entry (bundle row name `@rally/novel/adapters/dsh`). */
 export const name = "rally-novel";
 export const inject = ["tools"];
-export function apply(ctx: DshContext, config: DshAdapterOptions = {}): void {
-  createDshAdapter(config).apply(ctx);
+export function apply(ctx: DshContext, config: Partial<Config> & Pick<DshAdapterOptions, "getProject"> = {}): void {
+  // The loader normally hands apply a Config-validated, defaults-filled
+  // object; re-validating here keeps a direct apply() (no config, partial
+  // config, or a host that skips validation) loading the same way, and
+  // invalid config still fails loud at load instead of half-configured.
+  const { getProject, ...serializable } = config;
+  createDshAdapter({ ...Config(serializable), getProject }).apply(ctx);
 }
 
 export default createDshAdapter;

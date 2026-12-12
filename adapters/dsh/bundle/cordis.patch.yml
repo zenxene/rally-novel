@@ -3,10 +3,16 @@
 # a bundle patch is a YAML array of insert rows {id, name, config?}; rows
 # reference the installed package by name. Skills are registered by the
 # plugin itself via ctx.skills.register, so no skill rows are needed here.
+# The config block is validated against the plugin's exported Config
+# Schemastery schema (adapters/dsh/index.ts) at load time; every field has
+# a default, so this layer loads as-is — override projectDir in the
+# profile's own cordis.patch.yml to point at a real novel project.
 - insert:
     - id: rally-novel
       name: "@rally/novel/adapters/dsh"
       config:
         # Novel project directory (plain-text project: one Markdown file per chapter + bible/ + ledger JSON)
         projectDir: "./novel-project"
+        # World book assembly budget (tokens); overflow drops are reported explicitly
         worldBudgetTokens: 2048
+        # skillsDir: "./skills"  # optional: override the bundled skills directory

@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
-import { mkdtempSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
-import { createDshAdapter, DSH_SKILLS, type DshContext, type DshSkillRegistration, type DshToolDefinition } from "../adapters/dsh/index.ts";
+import { fileURLToPath } from "node:url";
+import * as plugin from "../adapters/dsh/index.ts";
+import { Config, createDshAdapter, DSH_SKILLS, type DshContext, type DshSkillRegistration, type DshToolDefinition } from "../adapters/dsh/index.ts";
 import { initProject, saveProject, upsertChapter } from "../tools/project.ts";
 
 function fixture(approval?: boolean) {
@@ -93,4 +95,72 @@ test("dsh 适配：context 注入仅写作会话", () => {
   assert.equal(injected.slots.length, 1);
   assert.match(injected.slots[0].content, /雾灯终年不熄/);
   assert.ok(injected.report);
+});
+
+test("dsh Config schema：默认值填充、部分配置、非法值拒绝", () => {
+  assert.deepEqual(Config({}), { projectDir: "./novel-project", worldBudgetTokens: 2048 });
+  assert.deepEqual(Config({ projectDir: "/tmp/book", worldBudgetTokens: 512 }),
+    { projectDir: "/tmp/book", worldBudgetTokens: 512 });
+  assert.equal(Config({ skillsDir: "/tmp/skills" }).skillsDir, "/tmp/skills");
+  assert.throws(() => Config({ worldBudgetTokens: "2048" as never }), /worldBudgetTokens expected number/);
+  assert.throws(() => Config({ worldBudgetTokens: 0 }), /worldBudgetTokens expected number >= 1/);
+  assert.throws(() => Config({ worldBudgetTokens: 1.5 }), /worldBudgetTokens expected number multiple of 1/);
+  assert.throws(() => Config({ projectDir: 42 as never }), /projectDir expected string/);
+  // Standard Schema surface the Cordis loader validates through.
+  const standard = (Config as unknown as { "~standard": { validate(v: unknown): unknown } })["~standard"];
+  assert.deepEqual(standard.validate({}), { value: { projectDir: "./novel-project", worldBudgetTokens: 2048 } });
+  const bad = standard.validate({ worldBudgetTokens: "x" }) as { issues: { message: string }[] };
+  assert.match(bad.issues[0].message, /worldBudgetTokens/);
+});
+
+test("dsh mock 宿主加载：import 插件 -> Config 校验 -> apply 注册五工具/skills/context", () => {
+  assert.equal(plugin.name, "rally-novel");
+  assert.deepEqual(plugin.inject, ["tools"]);
+  assert.equal(typeof plugin.apply, "function");
+  assert.equal(typeof plugin.Config, "function");
+
+  const load = (rawConfig: Record<string, unknown>) => {
+    const registered: DshToolDefinition[] = [];
+    const skills: DshSkillRegistration[] = [];
+    const contexts: string[] = [];
+    const ctx: DshContext = {
+      tools: { register: (def) => { registered.push(def); return () => {}; } },
+      skills: { register: (def) => { skills.push(def); return () => {}; } },
+      systemPrompt: { context: (def) => { contexts.push(def.name); return () => {}; } },
+    };
+    // Simulate the loader: validate the patch row's config, fill defaults, apply.
+    plugin.apply(ctx, plugin.Config(rawConfig));
+    return { registered, skills, contexts };
+  };
+
+  // Bundle patch row config as shipped, and no config at all: both load.
+  for (const raw of [{ projectDir: "./novel-project", worldBudgetTokens: 2048 }, {}]) {
+    const { registered, skills, contexts } = load(raw);
+    assert.deepEqual(registered.map(t => t.name),
+      ["novel_ledger", "novel_brief", "novel_review", "novel_commit_propose", "novel_commit_decide"]);
+    assert.deepEqual(skills.map(s => s.name), ["novel-planner", "novel-writer", "novel-reviewer"]);
+    assert.deepEqual(contexts, ["rally-novel:world-book"]);
+  }
+  // Direct apply without loader validation also fills defaults; invalid fails loud.
+  const bare: DshToolDefinition[] = [];
+  plugin.apply({ tools: { register: (def) => { bare.push(def); return () => {}; } } });
+  assert.equal(bare.length, 5);
+  assert.throws(() => plugin.apply(
+    { tools: { register: () => () => {} } }, { worldBudgetTokens: -1 }), /worldBudgetTokens/);
+});
+
+test("dsh bundle 元数据：dsh.bundle.patch 指向存在的文件、适配层依赖声明齐全", () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+  const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
+    dsh: { bundle: { patch: string } };
+    exports: Record<string, unknown>;
+    files: string[];
+    dependencies: Record<string, string>;
+    keywords: string[];
+  };
+  assert.ok(existsSync(join(root, pkg.dsh.bundle.patch)), "bundle patch file exists");
+  assert.ok(pkg.exports["./adapters/dsh"], "bundle row name @rally/novel/adapters/dsh resolves via exports");
+  assert.ok(pkg.files.includes("adapters/dsh/bundle") && pkg.files.includes("skills") && pkg.files.includes("dist"));
+  assert.ok(pkg.dependencies["@deepseek-ai/schemastery"], "schemastery declared (adapter layer only)");
+  assert.ok(pkg.keywords.includes("dsh-plugin"));
 });

@@ -3,6 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "description": "Host-agnostic novel-writing plugin package (dual Rally / deepseek-harness adapters): tavern ecosystem compatibility, context assembly, consistency state, writing workflow",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "novel-writing",
+    "sillytavern",
+    "world-book",
+    "character-card"
+  ],
+  "homepage": "https://github.com/zenxene/rally-novel",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zenxene/rally-novel.git"
+  },
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -59,5 +72,8 @@
   },
   "devDependencies": {
     "typescript": "^5"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.0"
   }
 }
