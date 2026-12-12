@@ -21,7 +21,7 @@ export function reviewConsistency(ledger: Ledger, currentChapter: number): Issue
   return issues;
 }
 function applyChange(ledger: Ledger, chapter: number, ch: FactChange, issues: Issue[]): void {
-  const err = (code: string, message: string, refs: string[]) => issues.push({level:"error",code,message,refs});
+  const err = (code: string, message: string, refs: string[]): void => { issues.push({level:"error",code,message,refs}); };
   switch (ch.kind) {
     case "character.add": {
       if (ledger.characters.some(c=>c.id===ch.character.id)) return err("duplicate-id",`人物已存在: ${ch.character.id}`,[ch.character.id]);

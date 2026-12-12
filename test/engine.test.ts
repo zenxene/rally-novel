@@ -122,9 +122,9 @@ test('scan depth：只扫描最近 N 条消息', () => {
     msg('我们继续往前走吧。'),
     msg('好，跟紧我。', 'assistant'),
   ];
-  const shallow = assemble(book, messages, { ...ROOMY, scanDepth: 2, scan_depth: 2 });
+  const shallow = assemble(book, messages, { ...ROOMY, scanDepth: 2 });
   assert.ok(!hitIds(shallow).has(String(entry.id)), '关键词在 scan depth 之外不应命中');
-  const deep = assemble(book, messages, { ...ROOMY, scanDepth: 10, scan_depth: 10 });
+  const deep = assemble(book, messages, { ...ROOMY, scanDepth: 10 });
   assert.ok(hitIds(deep).has(String(entry.id)), 'scan depth 覆盖到应命中');
 });
 
@@ -147,11 +147,11 @@ test('预算溢出：超预算大条目进 dropped 报告且带原因，禁止�
   const budget = 300;
   const result = assemble(book, [msg('血月升起来了，今晚谁都不要出门。')], {
     budgetTokens: budget,
-    tokenBudget: budget,
     scanDepth: 50,
   });
   assert.ok(droppedIds(result).has(String(bloodMoon.id)), '血月大条目应在 dropped 报告中');
   const dropped = result.report.dropped.find((d: any) => String(d.entryId) === String(bloodMoon.id));
+  assert.ok(dropped, 'dropped 条目');
   assert.ok(dropped.reason, 'dropped 带原因');
   assert.match(String(dropped.reason), /budget|token|预算|溢出|超/i, '原因应指向预算');
   assert.ok(!hitIds(result).has(String(bloodMoon.id)), '被丢弃条目不在 hits 中');
@@ -174,7 +174,6 @@ test('优先级：预算只够一条时 insertionOrder 高者保留', () => {
   const budget = oneEntryTokens + Math.floor(oneEntryTokens / 2);
   const result = assemble(book, [msg('今晚潮汐如何？')], {
     budgetTokens: budget,
-    tokenBudget: budget,
     scanDepth: 50,
   });
   assert.ok(hitIds(result).has(String(high.id)), '高 insertionOrder 应保留');
@@ -191,6 +190,7 @@ test('递归触发：条目 content 触发其它条目', () => {
   assert.ok(hitIds(result).has(String(fogLamp.id)), '雾灯直接命中');
   assert.ok(hitIds(result).has(String(everLamp.id)), '长明灯经递归命中');
   const recursiveHit = result.report.hits.find((h: any) => String(h.entryId) === String(everLamp.id));
+  assert.ok(recursiveHit, '递归命中条目');
   assert.match(String(recursiveHit.reason), /recurs|递归|连锁/i, '递归命中 reason 应标注来源');
 });
 
@@ -221,8 +221,6 @@ test('递归深度上限：长链不会无限展开', () => {
   const limited = assemble(book, [msg('他握住了一环。')], {
     ...ROOMY,
     maxRecursionDepth: 1,
-    recursionDepth: 1,
-    maxDepth: 1,
   });
   assert.ok(limited.report.hits.length >= 2, '至少直接命中 + 一层递归');
   assert.ok(limited.report.hits.length < 4, '深度上限应截断长链');
@@ -243,7 +241,6 @@ test('formatPreview：含命中内容/来源、token 预算与 dropped 清单', 
   const book = normalizeWorldBook(readFixtureJson('sample-world.json'));
   const result = assemble(book, [msg('青冥宗山门前，血月正升起来。')], {
     budgetTokens: 300,
-    tokenBudget: 300,
     scanDepth: 50,
   });
   const preview = formatPreview(result);

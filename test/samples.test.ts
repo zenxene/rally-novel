@@ -58,6 +58,7 @@ test('ST 结构卡 character_book：extensions 里的 selectiveLogic 被读到�
   const { card } = parseCharacterCard(readFixtureJson('st-structure-card.json'));
   const book = normalizeWorldBook(card.data.character_book);
   const lamp = book.entries.find((e: any) => e.keys.includes('长明灯'));
+  assert.ok(lamp, '长明灯条目');
   assert.equal(lamp.selectiveLogic, 2, 'selectiveLogic 在 entry.extensions 里（ST 形态）');
   assert.equal(lamp.scanDepth, 2);
   assert.deepEqual(asJson(exportWorldBook(book)), card.data.character_book, '世界书导出与原 character_book 深相等');

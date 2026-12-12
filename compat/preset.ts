@@ -95,7 +95,7 @@ export function parsePreset(input: string | object): Preset {
       injectionOrder: typeof pr.injection_order === "number" ? pr.injection_order : undefined,
       raw: clone(pr),
     };
-  }).sort((a, b) => a.order - b.order);
+  }).sort((a: PresetSlot, b: PresetSlot) => a.order - b.order);
 
   const sampling: Record<string, any> = {};
   for (const k of SAMPLING_KEYS) if (raw[k] !== undefined) sampling[k] = clone(raw[k]);

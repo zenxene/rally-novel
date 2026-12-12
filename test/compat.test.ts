@@ -170,6 +170,7 @@ test('世界书规范化：ST 字典形态 -> 规范条目字段', () => {
   assert.equal(sect.insertionOrder, 90);
   assert.ok(sect.position !== undefined && sect.position !== null, 'position 保留');
   const forbidden = book.entries.find((e: any) => e.keys.includes('禁地'));
+  assert.ok(forbidden, '禁地条目');
   assert.deepEqual(forbidden.secondaryKeys, ['已解封'], '副键映射 keysecondary -> secondaryKeys');
   const ids = book.entries.map((e: any) => String(e.id));
   assert.equal(new Set(ids).size, 7, 'id 唯一');
@@ -192,6 +193,7 @@ test('世界书规范化：disable -> enabled 取反', () => {
   });
   const disabled = book.entries.find((e: any) => e.keys.includes('停用键'));
   const enabled = book.entries.find((e: any) => e.keys.includes('启用键'));
+  assert.ok(disabled && enabled, '停用/启用条目');
   assert.equal(disabled.enabled, false);
   assert.equal(enabled.enabled, true);
 });
@@ -205,6 +207,7 @@ test('世界书往返无损：normalize -> export -> normalize 核心字段不�
   assert.deepEqual(coreEntries(reparsed), coreEntries(book), '往返核心字段深相等');
   // 副键逻辑在往返后仍在（导出形态里 selective/selectiveLogic 或等价字段）
   const forbidden = reparsed.entries.find((e: any) => e.keys.includes('禁地'));
+  assert.ok(forbidden, '往返后禁地条目');
   assert.deepEqual(forbidden.secondaryKeys, ['已解封']);
 });
 

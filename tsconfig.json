@@ -1,1 +1,28 @@
-{"compilerOptions":{"allowImportingTsExtensions":true,"erasableSyntaxOnly":true,"forceConsistentCasingInFileNames":true,"lib":["ES2022"],"module":"NodeNext","moduleResolution":"NodeNext","noEmit":true,"outDir":"dist","skipLibCheck":true,"strict":true,"target":"ES2022","verbatimModuleSyntax":true},"include":["compat","engine","examples","test","types"]}
+{
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "forceConsistentCasingInFileNames": true,
+    "lib": [
+      "ES2022"
+    ],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noEmit": true,
+    "outDir": "dist",
+    "skipLibCheck": true,
+    "strict": true,
+    "target": "ES2022",
+    "verbatimModuleSyntax": true
+  },
+  "include": [
+    "compat",
+    "engine",
+    "examples",
+    "index.ts",
+    "surface",
+    "test",
+    "tools",
+    "types"
+  ]
+}

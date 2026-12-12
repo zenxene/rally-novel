@@ -12,7 +12,8 @@
     "build": "tsc",
     "demo": "node examples/demo.ts",
     "test": "node --test \"test/*.test.ts\"",
-    "demo:phase3": "node examples/phase3-demo.ts"
+    "demo:phase3": "node examples/phase3-demo.ts",
+    "typecheck": "tsc -p tsconfig.json"
   },
   "type": "module",
   "version": "0.1.0"
