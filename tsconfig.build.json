@@ -1,0 +1,1 @@
+{"compilerOptions":{"declaration":true,"declarationMap":false,"noEmit":false,"outDir":"dist","rewriteRelativeImportExtensions":true,"rootDir":".","sourceMap":false},"exclude":["test","examples","dist","node_modules"],"extends":"./tsconfig.json","include":["compat","engine","tools","surface","adapters","index.ts","types"]}

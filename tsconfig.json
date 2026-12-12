@@ -23,6 +23,7 @@
     "surface",
     "test",
     "tools",
-    "types"
+    "types",
+    "adapters"
   ]
 }

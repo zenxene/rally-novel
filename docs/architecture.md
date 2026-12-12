@@ -1,14 +1,14 @@
 # rally-novel 架构
 
-状态：草案 v0.1（2026-12-11）。一期建设中，接口在一期后冻结。
+状态：草案 v0.2（2026-12-12）。一至三期逻辑层已实现；定位改为宿主无关逻辑层 + 双宿主适配（Rally / deepseek-harness）。
 
 ## 1. 定位与边界
 
-rally-novel 是 Rally 的小说写作工作面插件包，独立 repo、独立版本。Rally 提供 agent 运行时、模型接入、记忆与插件系统；本包提供写作垂直能力：酒馆生态兼容、上下文组装、一致性状态、写作流程、写作工作面。
+rally-novel 是宿主无关的小说写作插件包（npm 名 @rally/novel），独立 repo、独立版本。宿主（Rally / deepseek-harness）提供 agent 运行时、模型接入、记忆与插件系统；本包提供写作垂直能力：酒馆生态兼容、上下文组装、一致性状态、写作流程、写作工作面。逻辑层零宿主依赖，宿主差异收敛在 adapters/<host>/。
 
 边界原则：
 
-- 本包只依赖 Rally 三接口（第 3 节），不 import Rally 内部模块。独立 repo 的意义就是逼接口干净——做进本体容易走后门，插件化名存实亡。
+- 本包只依赖宿主公开插件面（第 3 节宿主无关接口期望），不 import 任一宿主内部模块。独立 repo 的意义就是逼接口干净——做进本体容易走后门，插件化名存实亡。
 - 酒馆资产只吸收静态设定与触发/预算模型；动态运行时（MVU/EJS/regex）不执行，RP 向文本不入 canon。
 - canon 权威归人：AI 提议附证据，人批准入账。
 
@@ -49,11 +49,11 @@ World Info 的 Rally 版，核心资产。纯逻辑、确定性、可单测。�
 
 ### 2.5 surface 写作工作面
 
-章节树、编辑器、设定库、组装预览。注册进 Rally tab 工作面；流式渲染、主题 token、安静设计复用 Rally 基础设施，不自创一套。
+章节树、编辑器、设定库、组装预览。注册进宿主工作面（Rally tab / dsh 右侧栏 slot）；流式渲染、主题 token、安静设计复用宿主基础设施，不自创一套。
 
-## 3. Rally 三接口（草案）
+## 3. 宿主接口（双适配）
 
-本包对 Rally 的全部依赖。接口由 Rally 本体提供最小实现，本包只消费。
+本包对宿主的全部依赖面：工作面注册 / 工具注册 / 上下文组装注入 / canon 批准流。Rally 侧三接口待本体最小实现（期望形状 surface/types.ts，Host* 命名）；deepseek-harness 侧机制现成，适配层 adapters/dsh/ 已对接工具/skills/context/批准流（API 以线上旧版为准，待本地最新版复核），bundle 分发草案 adapters/dsh/bundle/cordis.patch.yml。surface 两宿主不共享代码（Rally tab 工作面 vs dsh React slot），逻辑层共享。
 
 ### 3.1 工作面注册
 
@@ -141,9 +141,9 @@ keys、secondary_keys、selective_logic、content、constant、enabled、inserti
 
 | 五化 | 落点 |
 |---|---|
-| 插件化 | 本包整体是 Rally 工作面插件；compat/engine/tools/skills/surface 各层可独立开关与版本 |
-| 接口化 | 对 Rally 只依赖三接口；层间只经定义的数据模型与组装报告通信 |
-| 组件化 | 工作面组件复用 Rally 基础设施（主题 token、流式渲染），不自创控件体系 |
+| 插件化 | 本包整体是双宿主写作插件；compat/engine/tools/skills/surface 各层可独立开关与版本 |
+| 接口化 | 对宿主只依赖公开插件面；层间只经定义的数据模型与组装报告通信 |
+| 组件化 | 工作面组件复用宿主基础设施（主题 token、流式渲染），不自创控件体系 |
 | 模块化 | 五层单向依赖：surface → tools/engine → compat；skills 只依赖工具名与流程约定 |
 | Token 化 | 预算是组装引擎一等公民；工具输出限长；brief 限长切片，禁止全量灌入 |
 
@@ -153,4 +153,4 @@ keys、secondary_keys、selective_logic、content、constant、enabled、inserti
 - **二期（能写）**：章节编辑面 + tools 台账与三段式 + canon 门禁。验收：连写 5 章人物/伏笔不漂移，未批准增量不落盘。
 - **三期（好用）**：skills 流程包 + 审校门禁 + 预设兼容。验收：新用户带卡进来 10 分钟能开写。
 
-非目标（一期不做）：独立运行（脱离 Rally）、酒馆动态运行时执行、向量触发默认开、云端同步、多人协作。
+非目标：独立运行（脱离宿主）、酒馆动态运行时执行、向量触发默认开、云端同步、多人协作。

@@ -4,7 +4,7 @@
 
 ## 定位红线
 
-- 本包只经 Rally 三接口接入（工作面注册 / 工具注册 / 上下文组装注入），禁止 import Rally 内部模块、禁止走后门直连。接口不够用时先改接口定义并记录理由，不绕过。
+- 本包逻辑层（compat/engine/tools/skills）宿主无关，只经宿主公开插件面接入（Rally 三接口 / deepseek-harness 工具·skills·context·批准流），禁止 import 任一宿主内部模块、禁止走后门直连；宿主类型只允许出现在 adapters/<host>/。接口不够用时先改接口定义并记录理由，不绕过。
 - 酒馆资产只吸收静态设定与触发/预算模型。卡内动态运行时（MVU/EJS/regex 脚本）不执行，只归档；RP 向文本（first_mes 等）不当 canon。
 - canon 权威归人：AI 提议事实必须附证据，人批准后才入台账。任何自动写入 canon 的路径都是 bug。
 
