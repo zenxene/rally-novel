@@ -74,6 +74,7 @@
     "typescript": "^5"
   },
   "dependencies": {
-    "@deepseek-ai/schemastery": "^3.18.0"
+    "@deepseek-ai/schemastery": "^3.18.0",
+    "@deepseek-ai/cordis": "^4.2.0"
   }
 }
