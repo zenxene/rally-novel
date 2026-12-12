@@ -100,3 +100,8 @@ declare module 'node:zlib' {
   export function inflateRawSync(data: any, options?: any): Buffer;
   export function crc32(data: any): number;
 }
+
+declare interface AbortSignal {
+  readonly aborted: boolean;
+  readonly reason?: unknown;
+}

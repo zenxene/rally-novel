@@ -3,7 +3,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { createDshAdapter, DSH_SKILLS, type DshContext, type DshToolDefinition } from "../adapters/dsh/index.ts";
+import { createDshAdapter, DSH_SKILLS, type DshContext, type DshSkillRegistration, type DshToolDefinition } from "../adapters/dsh/index.ts";
 import { initProject, saveProject, upsertChapter } from "../tools/project.ts";
 
 function fixture(approval?: boolean) {
@@ -14,28 +14,41 @@ function fixture(approval?: boolean) {
   upsertChapter(p, { number: 1, title: "雾起", status: "draft", body: "沈砚望着雾灯，忽然明白长明灯不可熄。" });
   saveProject(p);
   const registered: DshToolDefinition[] = [];
-  const skills: string[] = [];
-  const events: string[] = [];
+  const skills: DshSkillRegistration[] = [];
+  const contexts: string[] = [];
+  const approvalRequests: unknown[] = [];
   const ctx: DshContext = {
-    tools: { register: (def) => { registered.push(def); } },
-    defineTool: (def) => def,
-    skills: { register: (def) => { skills.push(def.name); } },
-    on: (event) => { events.push(event); },
-    ...(approval === undefined ? {} : { approval: { request: async () => approval } }),
+    tools: { register: (def) => { registered.push(def); return () => {}; } },
+    skills: { register: (def) => { skills.push(def); return () => {}; } },
+    systemPrompt: { context: (def) => { contexts.push(def.name); return () => {}; } },
+    ...(approval === undefined ? {} : { approval: { request: async (req) => {
+      approvalRequests.push(req);
+      return approval ? "allowed-once" as const : "rejected" as const;
+    } } }),
   };
   const adapter = createDshAdapter({ getProject: () => p });
   adapter.apply(ctx);
   const call = (name: string, input: Record<string, unknown> = {}) =>
-    registered.find(t => t.name === name)!.handler(input);
-  return { p, registered, skills, events, adapter, call };
+    registered.find(t => t.name === name)!.execute(input, { agent: { id: "test-agent" } });
+  return { p, registered, skills, contexts, approvalRequests, adapter, call };
 }
 
-test("dsh 适配：工具/skills/context 事件注册", () => {
-  const { registered, skills, events } = fixture(true);
+test("dsh 适配：工具/skills/context 注册（最新版形状）", () => {
+  const { registered, skills, contexts } = fixture(true);
   assert.deepEqual(registered.map(t => t.name),
     ["novel_ledger", "novel_brief", "novel_review", "novel_commit_propose", "novel_commit_decide"]);
-  assert.deepEqual(skills, DSH_SKILLS.map(s => s.name));
-  assert.deepEqual(events, ["system-prompt/assemble"]);
+  for (const tool of registered) {
+    assert.equal((tool.parameters as { type: string }).type, "object");
+    assert.equal(typeof tool.output.render, "function");
+    assert.equal(typeof tool.execute, "function");
+  }
+  assert.deepEqual(skills.map(s => s.name), DSH_SKILLS.map(s => s.name));
+  for (const skill of skills) {
+    assert.ok(skill.description.length > 0);
+    assert.ok(skill.content.length > 0);
+    assert.equal(skill.source, "bundled");
+  }
+  assert.deepEqual(contexts, ["rally-novel:world-book"]);
 });
 
 test("dsh 适配：brief/review/台账工具可调用", async () => {

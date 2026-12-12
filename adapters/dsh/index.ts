@@ -1,18 +1,32 @@
 // dsh adapter layer: registers the host-agnostic logic layer into deepseek-harness.
-// Mapping (based on the older online version; to be re-verified against the latest local version):
-//   tools ledger/brief/commit/review -> ctx.tools.register(defineTool(...))
-//   the three skills -> skill-filesystem discovery (this layer only declares the directory manifest)
-//   engine assembly -> context injection (writing sessions only, to avoid polluting ordinary conversation)
-//   commit canon gate -> interaction/ui-approval approval flow; without an approval flow nothing auto-enters canon
+// Re-verified 2026-12-12 against zenxene/deepseek-harness master acf9e35753:
+//   tools -> ctx.tools.register(raw ToolDefinition) (defineTool lives in
+//     @deepseek-ai/dsh-tools, not on ctx; raw definitions are accepted, so
+//     this layer takes no host dependency and validates its own arguments)
+//   skills -> ctx.skills.register(full SkillRegistration incl. body), read
+//     from this package's skills/ directory at apply time
+//   engine assembly -> ctx.systemPrompt.context() dynamic context, empty
+//     unless a writing context is set (ordinary conversation is not polluted);
+//     the system-prompt/assemble waterfall is an expert whole-assembly
+//     transform and is deliberately not used
+//   commit canon gate -> ctx.approval.request({agent, toolName, reason}),
+//     only the `allowed-once` outcome enters canon; no approval service or
+//     no calling agent means refuse (canon authority belongs to the human)
+// The right-sidebar tab surface is a separate client plugin
+// (@deepseek-ai/dsh-client-ui-sidebar-right, ctx.sidebarRightTabs) and is
+// not part of this host adapter.
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { assemble } from "../../engine/assemble.ts";
 import { buildBrief } from "../../tools/brief.ts";
 import { approveProposal, proposeCommit, rejectProposal } from "../../tools/commit.ts";
 import { loadProject, type NovelProject } from "../../tools/project.ts";
 import { formatReview, reviewChapter } from "../../tools/review.ts";
 import type { FactChange } from "../../tools/types.ts";
-import type { DshContext, DshToolDefinition } from "./types.ts";
+import type { DshContext, DshSkillRegistration, DshToolDefinition } from "./types.ts";
 
-export type { DshApproval, DshContext, DshToolDefinition } from "./types.ts";
+export type { DshApproval, DshApprovalOutcome, DshContext, DshSkillRegistration, DshToolDefinition, DshToolExec } from "./types.ts";
 
 export interface DshAdapterOptions {
   /** Novel project directory; or inject an already-loaded project via getProject (tests / host-managed). */
@@ -20,18 +34,43 @@ export interface DshAdapterOptions {
   getProject?: () => NovelProject;
   /** World book assembly budget (tokens), default 2048. */
   worldBudgetTokens?: number;
+  /** Override the skills directory (defaults to this package's skills/). */
+  skillsDir?: string;
 }
 
-/** Skills discovery manifest: paths are relative to the package root; the host skill-filesystem scans for SKILL.md. */
+/** Skills manifest: paths are relative to the package root. */
 export const DSH_SKILLS = [
   { name: "novel-planner", path: "skills/novel-planner/SKILL.md" },
   { name: "novel-writer", path: "skills/novel-writer/SKILL.md" },
   { name: "novel-reviewer", path: "skills/novel-reviewer/SKILL.md" },
 ] as const;
 
-const obj = (properties: Record<string, unknown>, required: string[] = []) =>
+const params = (properties: Record<string, unknown>, required: string[] = []) =>
   ({ type: "object", properties, required, additionalProperties: false });
 const num = { type: "number" };
+const out = {
+  schema: { type: "object", additionalProperties: true },
+  render: (_args: unknown, value: unknown) => [{ type: "text" as const, text: JSON.stringify(value) }],
+};
+
+function loadSkillRegistrations(skillsDir?: string): DshSkillRegistration[] {
+  const here = dirname(fileURLToPath(import.meta.url));
+  // Source layout adapters/dsh/ and build layout dist/adapters/dsh/ both
+  // resolve to the package-root skills/ directory.
+  const roots = skillsDir ? [skillsDir] : [join(here, "../../skills"), join(here, "../../../skills")];
+  return DSH_SKILLS.map(({ name, path }) => {
+    let raw: string | undefined;
+    let file = "";
+    for (const root of roots) {
+      file = join(root, name, "SKILL.md");
+      try { raw = readFileSync(file, "utf8"); break; } catch { /* try next root */ }
+    }
+    if (raw === undefined) throw new Error(`dsh adapter: skill file not found for ${name} (${path})`);
+    const description = raw.match(/^description:\s*(.+)$/m)?.[1]?.trim() ?? name;
+    const content = raw.replace(/^---\n[\s\S]*?\n---\n/, "").trim();
+    return { name, description, content, source: "bundled", path: file };
+  });
+}
 
 export function createDshAdapter(opts: DshAdapterOptions) {
   const project = (): NovelProject => {
@@ -40,13 +79,16 @@ export function createDshAdapter(opts: DshAdapterOptions) {
     throw new Error("dsh adapter requires projectDir or getProject");
   };
   let approvalOf = (_ctx?: DshContext) => undefined as DshContext["approval"];
+  let writing: { chapter?: number; messages?: string[] } | null = null;
+  let lastReport: unknown = null;
 
   const tools: DshToolDefinition[] = [
     {
       name: "novel_ledger",
       description: "Query a novel ledger summary (characters / open foreshadows / timeline counts and proposals awaiting review). Read-only; writing canon must go through novel_commit_propose + human approval.",
-      inputSchema: obj({}),
-      handler: async () => {
+      parameters: params({}),
+      output: out,
+      execute: async () => {
         const p = project();
         return {
           title: p.meta.title,
@@ -60,8 +102,9 @@ export function createDshAdapter(opts: DshAdapterOptions) {
     {
       name: "novel_brief",
       description: "Assemble the pre-write brief for a chapter (outline anchor / do-not-reveal items / relevant characters / foreshadows / world book assembly with budget-drop report / rolling summaries / previous chapter ending). Must be called before writing a chapter.",
-      inputSchema: obj({ chapter: num }, ["chapter"]),
-      handler: async (input) => {
+      parameters: params({ chapter: num }, ["chapter"]),
+      output: out,
+      execute: async (input) => {
         const brief = buildBrief(project(), Number(input.chapter), { worldBudgetTokens: opts.worldBudgetTokens });
         return { chapter: brief.chapter, totalTokens: brief.totalTokens, text: brief.text,
           dropped: brief.world?.report.dropped ?? [] };
@@ -70,8 +113,9 @@ export function createDshAdapter(opts: DshAdapterOptions) {
     {
       name: "novel_review",
       description: "Run deterministic review on a chapter (knowledge leaks / forbidden reveals / overdue foreshadows / timeline / proper names / duplicate paragraphs); reports only, never edits the text.",
-      inputSchema: obj({ chapter: num }, ["chapter"]),
-      handler: async (input) => {
+      parameters: params({ chapter: num }, ["chapter"]),
+      output: out,
+      execute: async (input) => {
         const report = reviewChapter(project(), Number(input.chapter));
         return { findings: report.findings, text: formatReview(report) };
       },
@@ -79,8 +123,9 @@ export function createDshAdapter(opts: DshAdapterOptions) {
     {
       name: "novel_commit_propose",
       description: "Register a post-write fact-delta proposal (each change with verbatim evidence from this chapter). Only registers the proposal and runs the gate; does not enter canon. Entering canon requires novel_commit_decide with human approval.",
-      inputSchema: obj({ chapter: num, changes: { type: "array", items: { type: "object" } } }, ["chapter", "changes"]),
-      handler: async (input) => {
+      parameters: params({ chapter: num, changes: { type: "array", items: { type: "object", additionalProperties: true } } }, ["chapter", "changes"]),
+      output: out,
+      execute: async (input) => {
         const changes = input.changes as FactChange[];
         const { proposal, issues } = await proposeCommit(project(), Number(input.chapter),
           { extract: () => changes });
@@ -90,22 +135,30 @@ export function createDshAdapter(opts: DshAdapterOptions) {
     {
       name: "novel_commit_decide",
       description: "Decide a canon proposal: approve must be confirmed by a human through the host approval flow (auto-approval is refused when there is no approval flow); reject dismisses it directly. Gate errors block approval.",
-      inputSchema: obj({ proposalId: { type: "string" }, decision: { type: "string", enum: ["approve", "reject"] } },
+      parameters: params({ proposalId: { type: "string" }, decision: { type: "string", enum: ["approve", "reject"] } },
         ["proposalId", "decision"]),
-      handler: async (input) => {
+      output: out,
+      execute: async (input, exec) => {
         const p = project();
         const id = String(input.proposalId);
         if (input.decision === "reject") { rejectProposal(p, id); return { proposalId: id, status: "rejected" }; }
         const proposal = p.proposals.find(x => x.id === id);
         if (!proposal) throw new Error(`Proposal does not exist: ${id}`);
         const approval = approvalOf();
-        if (!approval) return { proposalId: id, status: "pending",
+        if (!approval || exec.agent === undefined) return { proposalId: id, status: "pending",
           error: "Host has no approval flow; a canon proposal must not be auto-approved （不得自动批准） (canon authority belongs to the human)" };
-        const ok = await approval.request({
-          title: `Approve into canon: chapter ${proposal.chapter}, ${proposal.changes.length} fact changes`,
-          detail: proposal.changes.map(c => `- ${c.kind} (evidence: ${c.evidence})`).join("\n"),
+        const outcome = await approval.request({
+          agent: exec.agent,
+          toolName: "novel_commit_decide",
+          callId: exec.callId,
+          reason: `Approve into canon: chapter ${proposal.chapter}, ${proposal.changes.length} fact changes\n` +
+            proposal.changes.map(c => `- ${c.kind} (evidence: ${c.evidence})`).join("\n"),
+          signal: exec.signal,
         });
-        if (!ok) { rejectProposal(p, id); return { proposalId: id, status: "rejected" }; }
+        if (outcome !== "allowed-once") {
+          if (outcome === "rejected") rejectProposal(p, id);
+          return { proposalId: id, status: outcome === "rejected" ? "rejected" : "pending", approvalOutcome: outcome };
+        }
         const issues = approveProposal(p, id);
         const after = p.proposals.find(x => x.id === id);
         return { proposalId: id, status: after?.status, issues };
@@ -121,21 +174,41 @@ export function createDshAdapter(opts: DshAdapterOptions) {
     const messages = req.messages?.length ? req.messages
       : [buildBrief(p, req.chapter ?? 1, { worldBudgetTokens: opts.worldBudgetTokens }).text];
     const result = assemble(p.worldBook, messages, { budgetTokens: opts.worldBudgetTokens ?? 2048 });
+    lastReport = result.report;
     return { slots: result.slots, report: result.report };
   }
 
-  /** Register into the dsh ctx (Cordis plugin apply shape; exact signature to be re-verified against the latest local version). */
+  /** Mark the current session as a writing session for context injection; null clears it. */
+  function setWritingContext(ctx: { chapter?: number; messages?: string[] } | null): void {
+    writing = ctx;
+  }
+
+  /** Cordis plugin apply shape: registrations are effects, disposed on unload. */
   function apply(ctx: DshContext): void {
-    approvalOf = () => ctx.approval ?? ctx.interaction?.approval;
-    for (const def of tools) ctx.tools.register(ctx.defineTool ? ctx.defineTool(def) : def);
-    if (ctx.skills) for (const s of DSH_SKILLS) ctx.skills.register({ ...s });
-    if (ctx.on) ctx.on("system-prompt/assemble", (payload) => {
-      const req = (payload ?? {}) as { messages?: string[]; chapter?: number; writing?: boolean };
-      return assembleContext(req);
+    approvalOf = () => ctx.approval;
+    for (const def of tools) ctx.tools.register(def);
+    if (ctx.skills) for (const s of loadSkillRegistrations(opts.skillsDir)) ctx.skills.register(s);
+    if (ctx.systemPrompt) ctx.systemPrompt.context({
+      name: "rally-novel:world-book",
+      order: 2000,
+      interpolate: false,
+      text: () => {
+        if (!writing) return "";
+        const { slots } = assembleContext({ ...writing, writing: true });
+        return slots.map(s => s.content).join("\n\n");
+      },
     });
   }
 
-  return { tools, skills: DSH_SKILLS, assembleContext, apply };
+  return { tools, skills: DSH_SKILLS, assembleContext, setWritingContext, apply,
+    get lastAssemblyReport() { return lastReport; } };
+}
+
+/** Cordis plugin entry (bundle row name `@rally/novel/adapters/dsh`). */
+export const name = "rally-novel";
+export const inject = ["tools"];
+export function apply(ctx: DshContext, config: DshAdapterOptions = {}): void {
+  createDshAdapter(config).apply(ctx);
 }
 
 export default createDshAdapter;

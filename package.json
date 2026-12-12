@@ -7,17 +7,45 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
-    "./compat": { "types": "./dist/compat/index.d.ts", "import": "./dist/compat/index.js" },
-    "./engine": { "types": "./dist/engine/index.d.ts", "import": "./dist/engine/index.js" },
-    "./tools": { "types": "./dist/tools/index.d.ts", "import": "./dist/tools/index.js" },
-    "./surface": { "types": "./dist/surface/types.d.ts", "import": "./dist/surface/types.js" },
-    "./adapters/dsh": { "types": "./dist/adapters/dsh/index.d.ts", "import": "./dist/adapters/dsh/index.js" },
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./compat": {
+      "types": "./dist/compat/index.d.ts",
+      "import": "./dist/compat/index.js"
+    },
+    "./engine": {
+      "types": "./dist/engine/index.d.ts",
+      "import": "./dist/engine/index.js"
+    },
+    "./tools": {
+      "types": "./dist/tools/index.d.ts",
+      "import": "./dist/tools/index.js"
+    },
+    "./surface": {
+      "types": "./dist/surface/types.d.ts",
+      "import": "./dist/surface/types.js"
+    },
+    "./adapters/dsh": {
+      "types": "./dist/adapters/dsh/index.d.ts",
+      "import": "./dist/adapters/dsh/index.js"
+    },
     "./skills/*": "./skills/*",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "skills", "adapters/dsh/bundle", "README.md", "docs/architecture.md"],
-  "dsh": { "bundle": "adapters/dsh/bundle/cordis.patch.yml" },
+  "files": [
+    "dist",
+    "skills",
+    "adapters/dsh/bundle",
+    "README.md",
+    "docs/architecture.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./adapters/dsh/bundle/cordis.patch.yml"
+    }
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "prepare": "npm run build",
@@ -26,6 +54,10 @@
     "demo": "node examples/demo.ts",
     "demo:phase3": "node examples/phase3-demo.ts"
   },
-  "engines": { "node": ">=22.18" },
-  "devDependencies": { "typescript": "^5" }
+  "engines": {
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "typescript": "^5"
+  }
 }

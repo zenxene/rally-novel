@@ -1,15 +1,12 @@
-# rally-novel dsh bundle distribution draft (package.json dsh.bundle points at this file).
-# Based on the older online fork docs as of 2026-12-12: profile layers bundles + the user's cordis.patch.yml.
-# Field names and mount syntax to be re-verified once the maintainer pushes the latest local version; the logic layer does not depend on this file.
-plugins:
-  - name: "@rally/novel/adapters/dsh"
-    entry: "dist/adapters/dsh/index.js"
-    config:
-      # Novel project directory (plain-text project: one Markdown file per chapter + bible/ + ledger JSON)
-      projectDir: "./novel-project"
-      worldBudgetTokens: 2048
-skills:
-  discover:
-    - "skills/novel-planner/SKILL.md"
-    - "skills/novel-writer/SKILL.md"
-    - "skills/novel-reviewer/SKILL.md"
+# rally-novel dsh bundle layer (package.json dsh.bundle.patch points here).
+# Verified 2026-12-12 against zenxene/deepseek-harness master acf9e35753:
+# a bundle patch is a YAML array of insert rows {id, name, config?}; rows
+# reference the installed package by name. Skills are registered by the
+# plugin itself via ctx.skills.register, so no skill rows are needed here.
+- insert:
+    - id: rally-novel
+      name: "@rally/novel/adapters/dsh"
+      config:
+        # Novel project directory (plain-text project: one Markdown file per chapter + bible/ + ledger JSON)
+        projectDir: "./novel-project"
+        worldBudgetTokens: 2048

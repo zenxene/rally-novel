@@ -53,7 +53,7 @@ Chapter tree, editor, setting library, assembly preview. Registered into the hos
 
 ## 3. Host interfaces (dual adapters)
 
-This package's entire dependency surface on the host: workspace-surface registration / tool registration / context assembly injection / canon approval flow. On the Rally side, the three interfaces still await a minimal core implementation (expected shape in surface/types.ts, Host* naming); on the deepseek-harness side the mechanisms already exist, and the adapter layer adapters/dsh/ already integrates tools/skills/context/approval flow (API follows the older online version, still to be re-checked against the latest local version), with a bundle distribution draft at adapters/dsh/bundle/cordis.patch.yml. The surface shares no code between the two hosts (Rally tab workspace vs. dsh React slot); the logic layer is shared.
+This package's entire dependency surface on the host: workspace-surface registration / tool registration / context assembly injection / canon approval flow. On the Rally side, the three interfaces still await a minimal core implementation (expected shape in surface/types.ts, Host* naming); on the deepseek-harness side the mechanisms already exist, and the adapter layer adapters/dsh/ already integrates tools/skills/context/approval flow (API re-verified 2026-12-12 against zenxene/deepseek-harness master acf9e35753), with a bundle layer at adapters/dsh/bundle/cordis.patch.yml. The surface shares no code between the two hosts (Rally tab workspace vs. dsh React slot); the logic layer is shared.
 
 ### 3.1 Workspace-surface registration
 
