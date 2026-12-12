@@ -94,7 +94,9 @@ declare module 'node:url' {
 }
 
 declare module 'node:zlib' {
-  export function deflateSync(data: any): Buffer;
-  export function inflateSync(data: any): Buffer;
+  export function deflateSync(data: any, options?: any): Buffer;
+  export function inflateSync(data: any, options?: any): Buffer;
+  export function deflateRawSync(data: any, options?: any): Buffer;
+  export function inflateRawSync(data: any, options?: any): Buffer;
   export function crc32(data: any): number;
 }

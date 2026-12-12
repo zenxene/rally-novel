@@ -28,6 +28,23 @@ export interface ParseCardResult {
   dynamicContent: DynamicFinding[];
 }
 
+/** CHARX zip 内的一个文件（card.json 除外）。path 为 zip 内相对路径，`/` 分隔、大小写敏感。 */
+export interface CharxFile {
+  path: string;
+  data: Uint8Array;
+}
+
+export interface ParseCharxResult extends ParseCardResult {
+  /** card.json 以外的全部文件，原样保留（含未被 assets 引用的文件，导出时无损写回）。 */
+  files: CharxFile[];
+  /** files 中位于 assets/ 下的子集（规范建议的资产存放位置）。 */
+  assets: CharxFile[];
+  /** files 中 assets/ 以外的子集，如根目录的应用专有 JSON。 */
+  extraFiles: CharxFile[];
+  /** card.data.assets 以 embeded://（含 embedded://、__asset: 兼容写法）引用但包内缺失的路径。只报告不拒绝。 */
+  missingAssets: string[];
+}
+
 /** 世界书条目的规范化形态（对齐 World Info 语义，字段名统一 camelCase）。 */
 export interface WorldEntry {
   id: string;

@@ -12,6 +12,7 @@
 | `large-world-150.json` | 自制生成 | — | 150 条 ST 字典形态，链式递归（地点NNN 邻岛引用），测预算/递归/性能 |
 | `chinese-dense-world.json` | 自制生成 | — | 30 条中文关键词密集条目，测子串触发 |
 | `sample-preset.json` | 自制，形态对齐 SillyTavern 预设（prompts + prompt_order） | — | marker 槽位、injection 槽位、停用槽位、采样参数、未知顶层字段、{{getvar}} 动态登记 |
+| CHARX fixture（`test/charx.test.ts` 内独立构造） | 自制，结构对齐 https://github.com/kwaroran/character-card-spec-v3 SPEC_V3.md CHARX 节（MIT） | — | card.json 根目录、assets/background|emotion/images、根目录应用专有 JSON、stored+deflate 混合；恶意包（越界/符号链接/加密）同文件构造 |
 
 ## 只做本地验证、不入库的真实样本
 

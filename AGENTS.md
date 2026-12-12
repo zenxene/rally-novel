@@ -36,3 +36,4 @@
 
 - `git add` 显式路径，禁止 `git add -A`、reset --hard、clean、stash、force push、跳过 hooks。
 - commit 只在维护者要求时；信息中文，说明改动与理由。
+- CHARX 是他人给的 zip：与导出包同理，导入必须先全量校验中央目录路径（`../`/绝对/盘符/反斜杠/符号链接/加密/解压总量）再解压，任一命中整包拒绝；`embeded://` 是规范拼写（少一个 d），不要"纠正"成 embedded 写回。
