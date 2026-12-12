@@ -1,6 +1,6 @@
-// 角色卡导入导出：PNG tEXt/iTXt/zTXt（chara=V2，ccv3=V3 优先）、纯 JSON V2/V3、V1 扁平升级。
-// V2 为 canonical；V3 读入保留原卡，导出 JSON 降级 V2，导出 PNG 同时写 ccv3 原卡 + chara 降级版。
-// extensions 与未知字段无损透传；动态内容（MVU/EJS/regex）只登记不执行。零运行时依赖。
+// Character card import/export: PNG tEXt/iTXt/zTXt (chara=V2, ccv3=V3 preferred), plain JSON V2/V3, V1 flat upgrade.
+// V2 is canonical; a V3 card is kept as read, JSON export downgrades to V2, and PNG export writes both the ccv3 original and a chara downgrade.
+// extensions and unknown fields pass through losslessly; dynamic content (MVU/EJS/regex) is only registered, never executed. Zero runtime dependencies.
 
 import type { CharacterCard, DynamicFinding, ParseCardResult } from "./types.ts";
 
@@ -26,7 +26,7 @@ function fail(reason: string): Error {
   return new Error(`parseCharacterCard: ${reason}`);
 }
 
-// ---------- base64（手工编解码，不依赖 Buffer/atob，容忍空白、urlsafe 与缺失 padding） ----------
+// ---------- base64 (hand-rolled codec, no Buffer/atob; tolerates whitespace, urlsafe, and missing padding) ----------
 
 const B64_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
@@ -46,7 +46,7 @@ function base64Encode(bytes: Uint8Array): string {
 
 function base64Decode(text: string): Uint8Array {
   const cleaned = text.replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
-  if (cleaned.length % 4 === 1) throw fail("base64 长度非法");
+  if (cleaned.length % 4 === 1) throw fail("invalid base64 length");
   const lookup = new Map<string, number>();
   for (let i = 0; i < B64_ALPHABET.length; i++) lookup.set(B64_ALPHABET[i], i);
   const bytes: number[] = [];
@@ -54,7 +54,7 @@ function base64Decode(text: string): Uint8Array {
   let bits = 0;
   for (const ch of cleaned) {
     const value = lookup.get(ch);
-    if (value === undefined) throw fail(`base64 含非法字符 ${JSON.stringify(ch)}`);
+    if (value === undefined) throw fail(`base64 contains an invalid character ${JSON.stringify(ch)}`);
     buffer = (buffer << 6) | value;
     bits += 6;
     if (bits >= 8) {
@@ -93,7 +93,7 @@ function adler32(bytes: Uint8Array): number {
   return ((b << 16) | a) >>> 0;
 }
 
-// ---------- DEFLATE inflate（供 zTXt / 压缩 iTXt；纯实现，不依赖 node:zlib） ----------
+// ---------- DEFLATE inflate (for zTXt / compressed iTXt; pure implementation, no node:zlib) ----------
 
 class BitReader {
   bytes: Uint8Array;
@@ -107,7 +107,7 @@ class BitReader {
   read(count: number): number {
     let value = 0;
     for (let i = 0; i < count; i++) {
-      if (this.pos >= this.bytes.length) throw fail("deflate 数据截断");
+      if (this.pos >= this.bytes.length) throw fail("deflate data is truncated");
       const bit = (this.bytes[this.pos] >> this.bitPos) & 1;
       value |= bit << i;
       this.bitPos++;
@@ -156,7 +156,7 @@ function decodeHuffman(reader: BitReader, huffman: Huffman): number {
     first = (first + count) << 1;
     code <<= 1;
   }
-  throw fail("deflate Huffman 编码非法");
+  throw fail("invalid deflate Huffman code");
 }
 
 const LENGTH_BASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
@@ -173,10 +173,10 @@ function inflate(data: Uint8Array): Uint8Array {
     const blockType = reader.read(2);
     if (blockType === 0) {
       reader.alignToByte();
-      if (reader.pos + 4 > data.length) throw fail("deflate stored block 截断");
+      if (reader.pos + 4 > data.length) throw fail("deflate stored block is truncated");
       const len = data[reader.pos] | (data[reader.pos + 1] << 8);
       reader.pos += 4; // LEN + NLEN
-      if (reader.pos + len > data.length) throw fail("deflate stored block 截断");
+      if (reader.pos + len > data.length) throw fail("deflate stored block is truncated");
       for (let i = 0; i < len; i++) out.push(data[reader.pos++]);
     } else if (blockType === 1 || blockType === 2) {
       let litLengths: number[];
@@ -199,7 +199,7 @@ function inflate(data: Uint8Array): Uint8Array {
           if (sym < 16) {
             allLengths.push(sym);
           } else if (sym === 16) {
-            if (allLengths.length === 0) throw fail("deflate 重复长度无前值");
+            if (allLengths.length === 0) throw fail("deflate repeat length has no previous value (重复)");
             const repeat = 3 + reader.read(2);
             const prev = allLengths[allLengths.length - 1];
             for (let i = 0; i < repeat; i++) allLengths.push(prev);
@@ -224,23 +224,23 @@ function inflate(data: Uint8Array): Uint8Array {
           break;
         } else {
           const lengthIndex = sym - 257;
-          if (lengthIndex >= LENGTH_BASE.length) throw fail("deflate 长度符号非法");
+          if (lengthIndex >= LENGTH_BASE.length) throw fail("invalid deflate length symbol");
           const length = LENGTH_BASE[lengthIndex] + reader.read(LENGTH_EXTRA[lengthIndex]);
           const distSym = decodeHuffman(reader, distHuffman);
-          if (distSym >= DIST_BASE.length) throw fail("deflate 距离符号非法");
+          if (distSym >= DIST_BASE.length) throw fail("invalid deflate distance symbol");
           const dist = DIST_BASE[distSym] + reader.read(DIST_EXTRA[distSym]);
-          if (dist > out.length) throw fail("deflate 回溯距离越界");
+          if (dist > out.length) throw fail("deflate back-reference distance is out of bounds (越界)");
           for (let i = 0; i < length; i++) out.push(out[out.length - dist]);
         }
       }
     } else {
-      throw fail("deflate block 类型非法");
+      throw fail("invalid deflate block type");
     }
   }
   return new Uint8Array(out);
 }
 
-/** zlib 流（2 字节头 + deflate + Adler32）解压；也容忍裸 deflate。 */
+/** Decompress a zlib stream (2-byte header + deflate + Adler32); bare deflate is also tolerated. */
 function zlibInflate(data: Uint8Array): Uint8Array {
   if (data.length >= 2 && (data[0] & 0x0f) === 8 && ((data[0] << 8) | data[1]) % 31 === 0) {
     return inflate(data.subarray(2));
@@ -248,12 +248,12 @@ function zlibInflate(data: Uint8Array): Uint8Array {
   return inflate(data);
 }
 
-// ---------- PNG chunk 读写 ----------
+// ---------- PNG chunk reading/writing ----------
 
 interface PngChunk {
   type: string;
   data: Uint8Array;
-  /** 含 length/type/data/crc 的原始字节，保留 chunk 时原样写回。 */
+  /** Raw bytes including length/type/data/crc, written back as-is when the chunk is kept. */
   raw: Uint8Array;
 }
 
@@ -262,15 +262,15 @@ function isPng(bytes: Uint8Array): boolean {
 }
 
 function parsePngChunks(bytes: Uint8Array): { chunks: PngChunk[]; trailing: Uint8Array } {
-  if (!isPng(bytes)) throw fail("不是 PNG 文件（签名不匹配，可能是被转码/压缩剥掉了 tEXt chunk）");
+  if (!isPng(bytes)) throw fail("not a PNG file (signature mismatch; the tEXt chunk may have been stripped by transcoding/compression)");
   const chunks: PngChunk[] = [];
   let offset = 8;
   while (offset < bytes.length) {
-    if (offset + 8 > bytes.length) throw fail("PNG chunk 头截断");
+    if (offset + 8 > bytes.length) throw fail("PNG chunk header is truncated");
     const length = ((bytes[offset] << 24) | (bytes[offset + 1] << 16) | (bytes[offset + 2] << 8) | bytes[offset + 3]) >>> 0;
     const type = String.fromCharCode(bytes[offset + 4], bytes[offset + 5], bytes[offset + 6], bytes[offset + 7]);
     const end = offset + 8 + length + 4;
-    if (end > bytes.length) throw fail(`PNG chunk ${type} 数据截断`);
+    if (end > bytes.length) throw fail(`PNG chunk ${type} data is truncated`);
     chunks.push({ type, data: bytes.subarray(offset + 8, offset + 8 + length), raw: bytes.subarray(offset, end) });
     offset = end;
     if (type === "IEND") break;
@@ -307,7 +307,7 @@ function latin1Decode(bytes: Uint8Array): string {
   return out;
 }
 
-/** 从文本 chunk 提取 {keyword, text}；非文本 chunk 或结构非法返回 null。 */
+/** Extract {keyword, text} from a text chunk; returns null for non-text chunks or malformed structure. */
 function readTextChunk(chunk: PngChunk): { keyword: string; text: string } | null {
   const data = chunk.data;
   const nul = data.indexOf(0);
@@ -318,14 +318,14 @@ function readTextChunk(chunk: PngChunk): { keyword: string; text: string } | nul
   }
   if (chunk.type === "zTXt") {
     if (nul + 1 >= data.length) return null;
-    // data[nul + 1] 为压缩方法（0 = deflate）
+    // data[nul + 1] is the compression method (0 = deflate)
     const inflated = zlibInflate(data.subarray(nul + 2));
     return { keyword, text: latin1Decode(inflated) };
   }
   if (chunk.type === "iTXt") {
     if (nul + 2 >= data.length) return null;
     const compressed = data[nul + 1] === 1;
-    let pos = nul + 3; // 跳过 compression flag + method
+    let pos = nul + 3; // skip compression flag + method
     const langEnd = data.indexOf(0, pos);
     if (langEnd < 0) return null;
     pos = langEnd + 1;
@@ -345,7 +345,7 @@ function buildTextChunk(keyword: string, text: string): Uint8Array {
   return buildChunk("tEXt", data);
 }
 
-/** 最小 1x1 透明 PNG（IHDR + IDAT stored zlib + IEND），供无 base 图时承载卡数据。 */
+/** Minimal 1x1 transparent PNG (IHDR + IDAT stored zlib + IEND), to carry card data when there is no base image. */
 function minimalPngChunks(): Uint8Array[] {
   const ihdr = new Uint8Array(13);
   const view = new DataView(ihdr.buffer);
@@ -353,11 +353,11 @@ function minimalPngChunks(): Uint8Array[] {
   view.setUint32(4, 1); // height
   ihdr[8] = 8; // bit depth
   ihdr[9] = 6; // color type RGBA
-  const scanline = new Uint8Array([0, 0, 0, 0, 0]); // filter 0 + 透明像素
+  const scanline = new Uint8Array([0, 0, 0, 0, 0]); // filter 0 + transparent pixel
   const idat = new Uint8Array(2 + 5 + scanline.length + 4);
   idat[0] = 0x78;
-  idat[1] = 0x01; // zlib 头（无压缩）
-  idat[2] = 0x01; // stored block，final
+  idat[1] = 0x01; // zlib header (no compression)
+  idat[2] = 0x01; // stored block, final
   idat[3] = scanline.length & 0xff;
   idat[4] = (scanline.length >> 8) & 0xff;
   idat[5] = ~scanline.length & 0xff;
@@ -367,13 +367,13 @@ function minimalPngChunks(): Uint8Array[] {
   return [buildChunk("IHDR", ihdr), buildChunk("IDAT", idat), buildChunk("IEND", new Uint8Array(0))];
 }
 
-// ---------- 卡对象校验与规范化 ----------
+// ---------- card object validation and normalization ----------
 
 function strOrEmpty(value: unknown): string {
   return typeof value === "string" ? value : "";
 }
 
-/** V1 扁平字段升级为 V2 信封；未知顶层字段保留在信封外层，不销毁。 */
+/** Upgrade V1 flat fields to a V2 envelope; unknown top-level fields are kept outside the envelope, not destroyed. */
 function upgradeV1(input: Record<string, any>): CharacterCard {
   const consumed = new Set([
     "name", "description", "personality", "scenario", "first_mes", "mes_example",
@@ -412,24 +412,24 @@ function upgradeV1(input: Record<string, any>): CharacterCard {
   return card as CharacterCard;
 }
 
-/** 校验并规范化卡对象；返回卡与版本标记（"v1" 表示由扁平字段升级）。 */
+/** Validate and normalize a card object; returns the card and a version tag ("v1" means upgraded from flat fields). */
 function normalizeCardObject(input: unknown): { card: CharacterCard; version: "v1" | "v2" | "v3" } {
-  if (!isPlainObject(input)) throw fail("角色卡不是 JSON 对象");
+  if (!isPlainObject(input)) throw fail("character card is not a JSON object");
   if (input.spec === undefined && input.data === undefined) {
     if (typeof input.name !== "string" || input.name.trim() === "") {
-      throw fail("缺少 spec/data 且无 V1 扁平 name 字段，不是可识别的角色卡");
+      throw fail("missing spec/data and no V1 flat name field; not a recognizable character card");
     }
     return { card: upgradeV1(input), version: "v1" };
   }
   if (input.spec !== SPEC_V2 && input.spec !== SPEC_V3) {
-    throw fail(`spec 不支持：${JSON.stringify(input.spec)}（期望 ${SPEC_V2} 或 ${SPEC_V3}）`);
+    throw fail(`unsupported spec: ${JSON.stringify(input.spec)} (expected ${SPEC_V2} or ${SPEC_V3})`);
   }
-  if (!isPlainObject(input.data)) throw fail("data 缺失或不是对象");
+  if (!isPlainObject(input.data)) throw fail("data is missing or is not an object");
   if (typeof input.data.name !== "string" || input.data.name.trim() === "") {
-    throw fail("data.name 缺失或为空");
+    throw fail("data.name is missing or empty");
   }
   if (input.data.extensions !== undefined && !isPlainObject(input.data.extensions)) {
-    throw fail("data.extensions 不是对象");
+    throw fail("data.extensions is not an object");
   }
   const card = deepClone(input) as CharacterCard;
   if (card.spec_version === undefined) card.spec_version = card.spec === SPEC_V3 ? "3.0" : "2.0";
@@ -437,7 +437,7 @@ function normalizeCardObject(input: unknown): { card: CharacterCard; version: "v
   return { card, version: card.spec === SPEC_V3 ? "v3" : "v2" };
 }
 
-/** V3 卡降级为 V2 canonical：改信封，data 与未知字段原样保留（含 V3 专有字段）。 */
+/** Downgrade a V3 card to V2 canonical: change the envelope, keep data and unknown fields as-is (including V3-only fields). */
 function downgradeToV2(card: CharacterCard): CharacterCard {
   const out = deepClone(card);
   out.spec = SPEC_V2;
@@ -451,12 +451,12 @@ function parseCardJsonText(text: string, origin: string): { card: CharacterCard;
   try {
     parsed = JSON.parse(text.replace(/^\uFEFF/, ""));
   } catch (err) {
-    throw fail(`${origin} JSON 解析失败：${err instanceof Error ? err.message : String(err)}`);
+    throw fail(`${origin} JSON parse failed: ${err instanceof Error ? err.message : String(err)}`);
   }
   return normalizeCardObject(parsed);
 }
 
-/** tEXt 文本通常是 base64(UTF-8 JSON)；也容忍直接内嵌的 JSON 文本。 */
+/** tEXt text is usually base64(UTF-8 JSON); directly embedded JSON text is also tolerated. */
 function parseCardTextChunk(text: string, keyword: string): { card: CharacterCard; version: "v1" | "v2" | "v3" } {
   const trimmed = text.trim();
   if (trimmed.startsWith("{")) return parseCardJsonText(trimmed, `${keyword} chunk`);
@@ -465,7 +465,7 @@ function parseCardTextChunk(text: string, keyword: string): { card: CharacterCar
     jsonText = new TextDecoder("utf-8", { fatal: true }).decode(base64Decode(trimmed));
   } catch (err) {
     if (err instanceof Error && err.message.startsWith("parseCharacterCard:")) throw err;
-    throw fail(`${keyword} chunk 不是合法的 base64 UTF-8 JSON`);
+    throw fail(`${keyword} chunk is not valid base64 UTF-8 JSON`);
   }
   return parseCardJsonText(jsonText, `${keyword} chunk`);
 }
@@ -490,12 +490,12 @@ function parsePngCard(bytes: Uint8Array): ParseCardResult {
     const { card, version } = parseCardTextChunk(chara, "chara");
     return { card, sourceFormat: version === "v3" ? "png-v3" : version === "v1" ? "png-v1" : "png-v2", dynamicContent: detectDynamicContent(card) };
   }
-  throw fail("PNG 中未找到 chara/ccv3 文本 chunk（头像可能被转码/压缩剥掉了卡数据）");
+  throw fail("no chara/ccv3 text chunk found in the PNG (the avatar may have been transcoded/compressed, stripping the card data)");
 }
 
 /**
- * 解析角色卡：PNG 字节（ccv3 优先于 chara）、JSON 字符串或卡对象。
- * V1 扁平字段自动升级为 V2 信封；校验失败抛带原因的 Error。
+ * Parse a character card: PNG bytes (ccv3 preferred over chara), a JSON string, or a card object.
+ * V1 flat fields are upgraded to a V2 envelope automatically; validation failure throws an Error with the reason.
  */
 export function parseCharacterCard(input: Uint8Array | string | object): ParseCardResult {
   if (input instanceof Uint8Array) {
@@ -504,9 +504,9 @@ export function parseCharacterCard(input: Uint8Array | string | object): ParseCa
     try {
       text = new TextDecoder("utf-8", { fatal: true }).decode(input);
     } catch {
-      throw fail("字节输入既不是 PNG 也不是 UTF-8 JSON");
+      throw fail("byte input is neither PNG nor UTF-8 JSON");
     }
-    const { card, version } = parseCardJsonText(text, "字节输入");
+    const { card, version } = parseCardJsonText(text, "byte input");
     return { card, sourceFormat: `json-${version}`, dynamicContent: detectDynamicContent(card) };
   }
   if (typeof input === "string") {
@@ -514,40 +514,40 @@ export function parseCharacterCard(input: Uint8Array | string | object): ParseCa
     if (trimmed.startsWith("data:") && trimmed.includes(";base64,")) {
       const bytes = base64Decode(trimmed.slice(trimmed.indexOf(";base64,") + 8));
       if (isPng(bytes)) return parsePngCard(bytes);
-      throw fail("data URL 不是 PNG");
+      throw fail("data URL is not a PNG");
     }
     if (trimmed.startsWith("{")) {
-      const { card, version } = parseCardJsonText(trimmed, "字符串输入");
+      const { card, version } = parseCardJsonText(trimmed, "string input");
       return { card, sourceFormat: `json-${version}`, dynamicContent: detectDynamicContent(card) };
     }
-    // 容忍裸 base64(UTF-8 JSON) 字符串
+    // Tolerate a bare base64(UTF-8 JSON) string
     try {
       const text = new TextDecoder("utf-8", { fatal: true }).decode(base64Decode(trimmed));
       if (text.trim().startsWith("{")) {
-        const { card, version } = parseCardJsonText(text, "base64 字符串输入");
+        const { card, version } = parseCardJsonText(text, "base64 string input");
         return { card, sourceFormat: `json-${version}`, dynamicContent: detectDynamicContent(card) };
       }
     } catch (err) {
-      if (err instanceof Error && err.message.includes("JSON 解析失败")) throw err;
+      if (err instanceof Error && err.message.includes("JSON parse failed")) throw err;
     }
-    throw fail("字符串输入不是 JSON 角色卡");
+    throw fail("string input is not a JSON character card");
   }
   if (isPlainObject(input)) {
     const { card, version } = normalizeCardObject(input);
     return { card, sourceFormat: `json-${version}`, dynamicContent: detectDynamicContent(card) };
   }
-  throw fail(`不支持的输入类型：${typeof input}`);
+  throw fail(`unsupported input type: ${typeof input}`);
 }
 
-/** 导出 V2 canonical JSON 对象；extensions 与未知字段无损保留，不改动入参。 */
+/** Export a V2 canonical JSON object; extensions and unknown fields are kept losslessly, and the argument is not mutated. */
 export function exportCharacterCardJson(card: CharacterCard): object {
   const { card: normalized } = normalizeCardObject(card);
   return downgradeToV2(normalized);
 }
 
 /**
- * 导出 PNG 角色卡。无 basePng 时生成最小 1x1 PNG；有 base 时保留其余 chunk，
- * 替换/新增 chara tEXt。spec 为 v3 时同时写 ccv3 原卡与 chara 的 V2 降级版。
+ * Export a PNG character card. Without basePng, generate a minimal 1x1 PNG; with a base, keep its other chunks
+ * and replace/add the chara tEXt. When spec is v3, write both the ccv3 original and the chara V2 downgrade.
  */
 export function exportCharacterCardPng(card: CharacterCard, basePng?: Uint8Array): Uint8Array {
   const { card: normalized } = normalizeCardObject(card);
@@ -573,7 +573,7 @@ export function exportCharacterCardPng(card: CharacterCard, basePng?: Uint8Array
     if (chunk.type === "tEXt" || chunk.type === "iTXt" || chunk.type === "zTXt") {
       const entry = readTextChunk(chunk);
       const keyword = entry?.keyword.toLowerCase();
-      if (keyword === "chara" || keyword === "ccv3") continue; // 旧卡数据替换掉
+      if (keyword === "chara" || keyword === "ccv3") continue; // replace the old card data
     }
     kept.push(chunk.raw);
   }
@@ -586,15 +586,15 @@ export function exportCharacterCardPng(card: CharacterCard, basePng?: Uint8Array
   ]);
 }
 
-// ---------- 动态内容登记（只标注，不执行） ----------
+// ---------- dynamic content registration (annotated only, never executed) ----------
 
 const EJS_TEMPLATE_RE = /<%[\s\S]*?%>/;
 const VARIABLE_MACRO_RE = /\{\{\s*(getvar|setvar|getglobalvar|setglobalvar|get_message_variable|set_message_variable|get_chat_variable|set_chat_variable|addvar|incvar|decvar)\b/i;
 
 /**
- * 扫描卡内动态内容：extensions.regex_scripts、键名含 mvu/ejs、
- * 字符串含 EJS 模板 `<% %>` 或变量宏 `{{getvar`/`{{setvar` 等。
- * 只登记位置与类别，绝不执行其中任何脚本。
+ * Scan the card for dynamic content: extensions.regex_scripts, key names containing mvu/ejs,
+ * and strings containing an EJS template `<% %>` or a variable macro such as `{{getvar`/`{{setvar`.
+ * Only the location and kind are registered; no script in it is ever executed.
  */
 export function detectDynamicContent(card: CharacterCard): DynamicFinding[] {
   const findings: DynamicFinding[] = [];
@@ -611,11 +611,11 @@ export function detectDynamicContent(card: CharacterCard): DynamicFinding[] {
   const walk = (value: unknown, path: string): void => {
     if (typeof value === "string") {
       if (EJS_TEMPLATE_RE.test(value)) {
-        add(path, "ejs_template", "字符串含 EJS 模板 <% %>，只登记不执行");
+        add(path, "ejs_template", "string contains an EJS template <% %>; registered only, not executed");
       }
       const macro = VARIABLE_MACRO_RE.exec(value);
       if (macro) {
-        add(path, "variable_macro", `字符串含变量宏 {{${macro[1].toLowerCase()}，只登记不执行`);
+        add(path, "variable_macro", `string contains the variable macro {{${macro[1].toLowerCase()}; registered only, not executed`);
       }
       return;
     }
@@ -636,17 +636,17 @@ export function detectDynamicContent(card: CharacterCard): DynamicFinding[] {
             ? child
                 .map((s: any) => s?.scriptName ?? s?.name)
                 .filter(Boolean)
-                .join("、")
+                .join(", ")
             : "";
           add(
             childPath,
             "regex_scripts",
-            `extensions.regex_scripts 正则脚本${names ? `（${names}）` : ""}，只登记不执行`,
+            `extensions.regex_scripts regex scripts${names ? ` (${names})` : ""}; registered only, not executed`,
           );
         } else if (lower.includes("mvu")) {
-          add(childPath, "mvu", `键名含 mvu（${key}），MVU 动态变量，只登记不执行`);
+          add(childPath, "mvu", `key name contains mvu (${key}); MVU dynamic variables, registered only, not executed`);
         } else if (lower.includes("ejs")) {
-          add(childPath, "ejs", `键名含 ejs（${key}），EJS 动态模板，只登记不执行`);
+          add(childPath, "ejs", `key name contains ejs (${key}); EJS dynamic template, registered only, not executed`);
         }
         walk(child, childPath);
       }

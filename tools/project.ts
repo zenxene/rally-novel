@@ -33,12 +33,12 @@ export function serializeChapter(c: Chapter): string {
 }
 export function parseChapter(text: string): Chapter {
   const m = text.match(/^---\n([\s\S]*?)\n---\n\n?([\s\S]*)$/);
-  if (!m) throw new Error("章节文件缺 frontmatter");
+  if (!m) throw new Error("Chapter file is missing frontmatter");
   const fm: Record<string,string> = {};
   for (const line of m[1].split("\n")) { const i = line.indexOf(":"); if (i>0) fm[line.slice(0,i).trim()] = line.slice(i+1).trim(); }
   return { number: Number(fm["number"]), title: fm["title"] ?? "", status: fm["status"] === "final" ? "final" : "draft", body: m[2].replace(/\n$/, "") };
 }
-/** 保存全部纯文本状态。canon（ledger）只应经批准的 proposal 修改后调用。 */
+/** Save all plain-text state. Canon (the ledger) should only be modified via an approved proposal before calling this. */
 export function saveProject(p: NovelProject): void {
   mkdirSync(join(p.dir, "chapters"), { recursive: true });
   mkdirSync(join(p.dir, "bible"), { recursive: true });
@@ -53,7 +53,7 @@ export function saveProject(p: NovelProject): void {
 }
 export function loadProject(dir: string): NovelProject {
   const meta = readJson<ProjectMeta | null>(join(dir, "project.json"), null);
-  if (!meta) throw new Error(`不是小说项目目录（缺 project.json）: ${dir}`);
+  if (!meta) throw new Error(`Not a novel project directory (missing project.json): ${dir}`);
   const chaptersDir = join(dir, "chapters");
   const chapters = existsSync(chaptersDir)
     ? readdirSync(chaptersDir).filter(f=>f.endsWith(".md")).sort()

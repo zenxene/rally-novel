@@ -2,7 +2,7 @@
   "name": "@rally/novel",
   "version": "0.1.0",
   "private": true,
-  "description": "宿主无关小说写作插件包（Rally / deepseek-harness 双适配）：酒馆生态兼容、上下文组装、一致性状态、写作流程",
+  "description": "Host-agnostic novel-writing plugin package (dual Rally / deepseek-harness adapters): tavern ecosystem compatibility, context assembly, consistency state, writing workflow",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

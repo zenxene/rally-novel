@@ -1,39 +1,39 @@
 # AGENTS.md
 
-本仓库协作约定。中文沟通，技术术语保留英文。
+Collaboration conventions for this repository. Communicate in English; keep technical terms in English.
 
-## 定位红线
+## Positioning red lines
 
-- 本包逻辑层（compat/engine/tools/skills）宿主无关，只经宿主公开插件面接入（Rally 三接口 / deepseek-harness 工具·skills·context·批准流），禁止 import 任一宿主内部模块、禁止走后门直连；宿主类型只允许出现在 adapters/<host>/。接口不够用时先改接口定义并记录理由，不绕过。
-- 酒馆资产只吸收静态设定与触发/预算模型。卡内动态运行时（MVU/EJS/regex 脚本）不执行，只归档；RP 向文本（first_mes 等）不当 canon。
-- canon 权威归人：AI 提议事实必须附证据，人批准后才入台账。任何自动写入 canon 的路径都是 bug。
+- This package's logic layer (compat/engine/tools/skills) is host-agnostic and plugs in only through the host's public plugin surface (Rally's three interfaces / deepseek-harness tools·skills·context·approval flow). Importing any host's internal modules or bypassing the surface with a backdoor connection is forbidden; host types may appear only in adapters/<host>/. When an interface is insufficient, change the interface definition first and record the rationale — do not work around it.
+- Tavern assets contribute only static settings and the trigger/budget model. In-card dynamic runtimes (MVU/EJS/regex scripts) are not executed, only archived; RP-oriented text (first_mes, etc.) is not treated as canon.
+- Canon authority belongs to the human: AI-proposed facts must carry evidence and enter the ledger only after human approval. Any path that writes canon automatically is a bug.
 
-## 陷阱清单（只写踩过的坑，踩到再加）
+## Trap list (only pits actually fallen into; add as they are hit)
 
-- 角色卡 PNG 重编码（转 JPEG、平台压缩）会剥掉 `tEXt` chunk 只剩头像——导入失败先查这个，不要误判为格式不支持。
-- 预算溢出静默丢弃是酒馆社区最大困惑来源：本包组装引擎溢出必须显式报告丢了什么，禁止静默。
-- 向量触发不可预测（酒馆官方明示）：默认确定性触发，向量只作辅助且必须标注命中来源。
-- 中文关键词整词匹配基本失效：中文 key 默认子串/分词匹配，不要照搬英文默认。
-- `extensions` 未知键不得销毁：导入→导出必须无损透传，这是兼容层验收项，不是可选优化。
-- 项目导出包可能来自他人：导入必须先全量校验文件路径不越出目标目录（`../` 曾可写出项目外，2026-12-12 审计实测），校验失败整包拒绝、不落半成品。
-- 真实条目普遍省略 selectiveLogic/caseSensitive/disable 等字段，导出注入默认值即破坏往返无损（2026-12-11 真实样本实测）；ST character_book 把 selectiveLogic/case_sensitive/scan_depth 放在条目 extensions 里，顶层缺失要兜底读、导出写回原处。entries 字典/数组形态导出保留原样，不互转。
+- Re-encoding a character-card PNG (converting to JPEG, platform compression) strips the `tEXt` chunk, leaving only the avatar — when an import fails, check this first; do not misdiagnose it as an unsupported format.
+- Silent dropping on budget overflow is the tavern community's biggest source of confusion: this package's assembly engine must explicitly report what was dropped on overflow. Silence is forbidden.
+- Vector triggering is unpredictable (stated officially by the tavern): deterministic triggering by default; vectors are auxiliary only and must label the hit source.
+- Whole-word matching basically fails for Chinese keywords: Chinese keys default to substring/segmented matching; do not copy the English default.
+- Unknown `extensions` keys must not be destroyed: import → export must pass them through losslessly. This is a compatibility-layer acceptance criterion, not an optional optimization.
+- A project export package may come from someone else: on import, first validate in full that file paths do not escape the target directory (`../` once wrote outside the project, measured in the 2026-12-12 audit); on validation failure, reject the whole package and leave no half-finished output.
+- Real entries routinely omit fields such as selectiveLogic/caseSensitive/disable; injecting defaults on export breaks round-trip losslessness (measured on real samples, 2026-12-11). ST character_book puts selectiveLogic/case_sensitive/scan_depth in the entry's extensions: when the top level is missing them, fall back to reading extensions, and on export write them back where they came from. The entries dictionary/array forms are preserved as-is on export, never converted into each other.
 
-## 设计法则
+## Design rules
 
-- 安静低侵入低干扰：中性灰阶、层级靠字号/灰度、禁黄色系与过多强调色、禁强调边框/glow/渐变/阴影/装饰符号/亮反色块。唯一强调色为低饱和灰蓝，边框仅极弱中性色。
-- 切换克制过渡 120–250ms ease-out，禁止卡切，尊重 prefers-reduced-motion。
-- 组装结果必须可检视：用户能看到模型看到了什么、每条为什么命中、什么被预算丢弃。
+- Quiet, low-intrusion, low-disturbance: neutral greys, hierarchy by font size/grey level, no yellow-family or excessive accent colors, no accent borders/glow/gradients/shadows/decorative symbols/bright inverse blocks. The only accent color is a low-saturation grey-blue; borders are only extremely weak neutrals.
+- Restrained transitions on switching, 120–250ms ease-out; no hard cuts; respect prefers-reduced-motion.
+- Assembly results must be inspectable: the user can see what the model saw, why each entry hit, and what the budget dropped.
 
-## 验证要求
+## Verification requirements
 
-- 兼容层改动：真实酒馆卡/世界书样本导入→导出往返无损测试，样本放 `compat/fixtures/`（注意版权，只放自制或授权样本）。
-- 组装引擎改动：触发/预算/递归的确定性单测，含溢出报告断言。
-- 状态工具改动：台账增量提议→批准→入 canon 的门禁测试，未批准不得落盘。
-- 汇报写明：改了什么、实测了什么、没测什么、已知降级。视觉验收由维护者真机判断，不以 CI 绿代替。
-- 新增依赖先汇报（名称、license、体积、维护状态）等批准；零依赖优先。
+- Compatibility-layer changes: lossless import → export round-trip tests on real tavern card/world book samples; samples go in `compat/fixtures/` (mind copyright — only self-made or licensed samples).
+- Assembly-engine changes: deterministic unit tests for triggering/budget/recursion, including overflow-report assertions.
+- State-tool changes: gate tests for ledger increment proposal → approval → canon entry; nothing may be written to disk before approval.
+- Reports must state: what changed, what was actually tested, what was not tested, and known degradations. Visual acceptance is judged by the maintainer on a real device; green CI is no substitute.
+- Report new dependencies first (name, license, size, maintenance status) and wait for approval; zero dependencies preferred.
 
-## 提交约定
+## Commit conventions
 
-- `git add` 显式路径，禁止 `git add -A`、reset --hard、clean、stash、force push、跳过 hooks。
-- commit 只在维护者要求时；信息中文，说明改动与理由。
-- CHARX 是他人给的 zip：与导出包同理，导入必须先全量校验中央目录路径（`../`/绝对/盘符/反斜杠/符号链接/加密/解压总量）再解压，任一命中整包拒绝；`embeded://` 是规范拼写（少一个 d），不要"纠正"成 embedded 写回。
+- `git add` with explicit paths; `git add -A`, reset --hard, clean, stash, force push, and skipping hooks are forbidden.
+- Commit only when the maintainer asks; commit messages in English, explaining the change and the rationale.
+- CHARX is a zip handed over by someone else: as with export packages, on import first validate the central directory paths in full (`../`/absolute/drive-letter/backslash/symlink/encryption/total decompressed size) before extracting; any hit rejects the whole package. `embeded://` is the spec spelling (one d short) — do not "correct" it to embedded on write-back.

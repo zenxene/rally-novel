@@ -1,7 +1,7 @@
-# engine 组装引擎
+# engine — assembly engine
 
-World Info 的 Rally 版，核心资产。纯逻辑、确定性、可单测。
+Rally's take on World Info, and the core asset. Pure logic, deterministic, unit-testable.
 
-职责：触发（constant/keyed/向量辅助标注来源）、副键逻辑、scan depth、插入位置、token 预算、递归连锁、概率/分组/时效；输出组装 slots + 检视报告（命中原因、token 占用、溢出丢弃清单）。
+Responsibilities: triggering (constant/keyed/vector-assisted with labeled sources), secondary-key logic, scan depth, insertion positions, token budget, recursive chaining, probability/grouping/timed effects; outputs assembly slots + an inspection report (hit reasons, token usage, overflow drop list).
 
-边界：不读文件、不调模型、不改用户消息，只贡献设定槽位。预算溢出必须显式报告，禁止静默丢弃；默认确定性触发。
+Boundaries: no file reading, no model calls, no rewriting user messages — it only contributes setting slots. Budget overflow must be reported explicitly; silent dropping is forbidden. Deterministic triggering by default.

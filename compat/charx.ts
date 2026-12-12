@@ -1,22 +1,22 @@
-// CHARX 容器导入导出（character-card-spec-v3）：zip 根目录 card.json（V3 对象）
-// + assets/ 下的资产文件，卡内以 embeded://path 引用（规范拼写，少一个 d）。
-// 应用专有数据可放根目录 JSON。零运行时依赖：zip 中央目录手工解析，
-// deflate 用 node:zlib 的 inflateRawSync/deflateRawSync。
+// CHARX container import/export (character-card-spec-v3): card.json (a V3 object) at the zip root
+// plus asset files under assets/, referenced from the card as embeded://path (the spec spelling, one d short).
+// App-specific data may live in root-level JSON. Zero runtime dependencies: the zip central directory is parsed by hand,
+// and deflate uses node:zlib's inflateRawSync/deflateRawSync.
 //
-// 安全（吸取 tools/bundle.ts 路径越界教训）：导入先全量校验中央目录——
-// 路径越界（../、绝对路径、盘符、反斜杠）、重复路径、符号链接、加密条目、
-// 不支持的压缩方法、条目数/解压总量超限，任一命中整包拒绝，不解压任何文件。
+// Security (learning from the tools/bundle.ts path-escape lesson): on import, validate the whole central directory first --
+// path escapes (../, absolute paths, drive letters, backslashes), duplicate paths, symlinks, encrypted entries,
+// unsupported compression methods, and entry-count / total-uncompressed-size limits; any hit rejects the whole package and nothing is extracted.
 
 import { deflateRawSync, inflateRawSync } from "node:zlib";
 import { detectDynamicContent, parseCharacterCard } from "./card.ts";
 import type { CharacterCard, CharxFile, ParseCharxResult } from "./types.ts";
 
 export interface CharxLimits {
-  /** zip 条目数上限（含目录条目）。 */
+  /** Maximum number of zip entries (including directory entries). */
   maxEntries?: number;
-  /** 全部文件解压后总字节上限（防 zip bomb）。 */
+  /** Maximum total uncompressed bytes across all files (zip-bomb guard). */
   maxTotalBytes?: number;
-  /** 单文件解压后字节上限。 */
+  /** Maximum uncompressed bytes for a single file. */
   maxFileBytes?: number;
 }
 
@@ -44,30 +44,30 @@ function crc32(bytes: Uint8Array): number {
   return (crc ^ 0xffffffff) >>> 0;
 }
 
-// ---------- 路径校验 ----------
+// ---------- path validation ----------
 
 /**
- * 校验 zip 内路径：必须是 `/` 分隔的相对路径。拒绝空路径、NUL、反斜杠、
- * 绝对路径、盘符、空段、`.`/`..` 段。目录条目（尾随 `/`）返回去掉尾斜杠的路径。
+ * Validate a path inside the zip: it must be a `/`-separated relative path. Rejects empty paths, NUL,
+ * backslashes, absolute paths, drive letters, empty segments, and `.`/`..` segments. For a directory entry (trailing `/`), returns the path without the trailing slash.
  */
 function validateEntryPath(raw: string): { path: string; isDirectory: boolean } {
-  if (raw.length === 0) throw fail("zip 条目路径为空");
-  if (raw.includes("\0")) throw fail(`zip 条目路径含 NUL：${JSON.stringify(raw)}`);
-  if (raw.includes("\\")) throw fail(`zip 条目路径含反斜杠，拒绝导入：${raw}`);
-  if (raw.startsWith("/")) throw fail(`zip 条目为绝对路径，拒绝导入：${raw}`);
-  if (/^[a-zA-Z]:/.test(raw)) throw fail(`zip 条目为盘符路径，拒绝导入：${raw}`);
+  if (raw.length === 0) throw fail("zip entry path is empty");
+  if (raw.includes("\0")) throw fail(`zip entry path contains NUL: ${JSON.stringify(raw)}`);
+  if (raw.includes("\\")) throw fail(`zip entry path contains a backslash (反斜杠), import rejected: ${raw}`);
+  if (raw.startsWith("/")) throw fail(`zip entry is an absolute path (绝对路径), import rejected: ${raw}`);
+  if (/^[a-zA-Z]:/.test(raw)) throw fail(`zip entry is a drive-letter path (盘符), import rejected: ${raw}`);
   const isDirectory = raw.endsWith("/");
   const path = isDirectory ? raw.slice(0, -1) : raw;
-  if (path.length === 0) throw fail("zip 条目路径为空");
+  if (path.length === 0) throw fail("zip entry path is empty");
   for (const segment of path.split("/")) {
     if (segment === "" || segment === "." || segment === "..") {
-      throw fail(`zip 条目路径越界或不规范，拒绝导入：${raw}`);
+      throw fail(`zip entry path escapes the archive root or is malformed (越界), import rejected: ${raw}`);
     }
   }
   return { path, isDirectory };
 }
 
-// ---------- zip 读取 ----------
+// ---------- zip reading ----------
 
 interface CentralEntry {
   path: string;
@@ -92,7 +92,7 @@ function u64(bytes: Uint8Array, offset: number): number {
   const lo = u32(bytes, offset);
   const hi = u32(bytes, offset + 4);
   const value = hi * 0x1_0000_0000 + lo;
-  if (!Number.isSafeInteger(value)) throw fail("zip64 数值超出安全整数范围");
+  if (!Number.isSafeInteger(value)) throw fail("zip64 value exceeds the safe integer range");
   return value;
 }
 
@@ -100,10 +100,10 @@ function signatureAt(bytes: Uint8Array, offset: number, sig: number): boolean {
   return offset + 4 <= bytes.length && u32(bytes, offset) === sig;
 }
 
-/** 定位 End of Central Directory；支持 zip64（EOCD64 locator + record）。 */
+/** Locate the End of Central Directory; supports zip64 (EOCD64 locator + record). */
 function findCentralDirectory(bytes: Uint8Array): { count: number; offset: number; size: number } {
   const minEocd = 22;
-  if (bytes.length < minEocd) throw fail("文件太小，不是 zip/CHARX");
+  if (bytes.length < minEocd) throw fail("file is too small (太小), not a zip/CHARX");
   const scanStart = Math.max(0, bytes.length - minEocd - 0xffff);
   let eocd = -1;
   for (let i = bytes.length - minEocd; i >= scanStart; i--) {
@@ -112,28 +112,28 @@ function findCentralDirectory(bytes: Uint8Array): { count: number; offset: numbe
       break;
     }
   }
-  if (eocd < 0) throw fail("未找到 zip 中央目录结尾（EOCD），不是有效的 zip/CHARX");
+  if (eocd < 0) throw fail("zip central directory end (EOCD) not found (中央目录), not a valid zip/CHARX");
   const disk = u16(bytes, eocd + 4);
   const cdDisk = u16(bytes, eocd + 6);
-  if (disk !== 0 || cdDisk !== 0) throw fail("不支持多磁盘 zip");
+  if (disk !== 0 || cdDisk !== 0) throw fail("multi-disk zip is not supported");
   let count = u16(bytes, eocd + 10);
   let size = u32(bytes, eocd + 12);
   let offset = u32(bytes, eocd + 16);
   if (count === 0xffff || size === 0xffffffff || offset === 0xffffffff) {
-    // zip64：EOCD 前 20 字节是 locator，指向 EOCD64 record
+    // zip64: the 20 bytes before the EOCD are the locator, pointing at the EOCD64 record
     const locator = eocd - 20;
-    if (!signatureAt(bytes, locator, 0x07064b50)) throw fail("zip64 locator 缺失");
+    if (!signatureAt(bytes, locator, 0x07064b50)) throw fail("zip64 locator is missing");
     const recordOffset = u64(bytes, locator + 8);
-    if (!signatureAt(bytes, recordOffset, 0x06064b50)) throw fail("zip64 EOCD record 缺失");
+    if (!signatureAt(bytes, recordOffset, 0x06064b50)) throw fail("zip64 EOCD record is missing");
     count = u64(bytes, recordOffset + 32);
     size = u64(bytes, recordOffset + 40);
     offset = u64(bytes, recordOffset + 48);
   }
-  if (offset + size > bytes.length) throw fail("zip 中央目录越界");
+  if (offset + size > bytes.length) throw fail("zip central directory is out of bounds (中央目录, 越界)");
   return { count, offset, size };
 }
 
-/** 解析 zip64 extra field（0x0001）：按 uncompressed/compressed/offset/disk 顺序补哨兵值。 */
+/** Parse the zip64 extra field (0x0001): fill in sentinel values in uncompressed/compressed/offset/disk order. */
 function applyZip64Extra(
   extra: Uint8Array,
   entry: { uncompressedSize: number; compressedSize: number; localOffset: number },
@@ -153,17 +153,17 @@ function applyZip64Extra(
   }
 }
 
-/** 第一阶段：只读中央目录并全量校验，不解压任何文件。 */
+/** Phase one: read only the central directory and validate it in full; extract nothing. */
 function readCentralDirectory(bytes: Uint8Array, limits: Required<CharxLimits>): CentralEntry[] {
   const cd = findCentralDirectory(bytes);
-  if (cd.count > limits.maxEntries) throw fail(`zip 条目数 ${cd.count} 超过上限 ${limits.maxEntries}，拒绝导入`);
+  if (cd.count > limits.maxEntries) throw fail(`zip entry count (条目数) ${cd.count} exceeds the limit ${limits.maxEntries}, import rejected`);
   const entries: CentralEntry[] = [];
   const seen = new Set<string>();
   let pos = cd.offset;
   let totalUncompressed = 0;
   for (let i = 0; i < cd.count; i++) {
-    if (!signatureAt(bytes, pos, 0x02014b50)) throw fail("zip 中央目录条目签名非法");
-    if (pos + 46 > bytes.length) throw fail("zip 中央目录截断");
+    if (!signatureAt(bytes, pos, 0x02014b50)) throw fail("invalid zip central directory entry signature (中央目录)");
+    if (pos + 46 > bytes.length) throw fail("zip central directory is truncated (中央目录)");
     const flags = u16(bytes, pos + 8);
     const method = u16(bytes, pos + 10);
     const crc = u32(bytes, pos + 16);
@@ -175,22 +175,22 @@ function readCentralDirectory(bytes: Uint8Array, limits: Required<CharxLimits>):
     const externalAttrs = u32(bytes, pos + 38);
     const localOffset = u32(bytes, pos + 42);
     const nameStart = pos + 46;
-    if (nameStart + nameLen + extraLen + commentLen > bytes.length) throw fail("zip 中央目录条目截断");
+    if (nameStart + nameLen + extraLen + commentLen > bytes.length) throw fail("zip central directory entry is truncated (中央目录)");
     let rawName: string;
     try {
       rawName = new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(nameStart, nameStart + nameLen));
     } catch {
-      throw fail("zip 条目文件名不是合法 UTF-8（规范建议 ASCII 路径）");
+      throw fail("zip entry file name is not valid UTF-8 (the spec recommends ASCII paths)");
     }
     const { path, isDirectory } = validateEntryPath(rawName);
-    if (seen.has(path)) throw fail(`zip 内路径重复，拒绝导入：${path}`);
+    if (seen.has(path)) throw fail(`duplicate path in zip (重复), import rejected: ${path}`);
     seen.add(path);
-    if (flags & 0x0001) throw fail(`zip 条目已加密，不支持解密：${path}`);
-    // Unix 文件类型在 external attrs 高 16 位；符号链接不得跟随/落盘。
+    if (flags & 0x0001) throw fail(`zip entry is encrypted (加密), decryption is not supported: ${path}`);
+    // The Unix file type is in the high 16 bits of external attrs; symlinks must not be followed or written to disk.
     const unixMode = externalAttrs >>> 16;
-    if ((unixMode & 0o170000) === 0o120000) throw fail(`zip 条目为符号链接，拒绝导入：${path}`);
+    if ((unixMode & 0o170000) === 0o120000) throw fail(`zip entry is a symlink (符号链接), import rejected: ${path}`);
     if (!isDirectory && method !== 0 && method !== 8) {
-      throw fail(`zip 条目压缩方法不支持（method=${method}）：${path}`);
+      throw fail(`unsupported zip entry compression method (method=${method}): ${path}`);
     }
     const entry: CentralEntry = {
       path, isDirectory, method, flags, crc, compressedSize, uncompressedSize, localOffset,
@@ -198,11 +198,11 @@ function readCentralDirectory(bytes: Uint8Array, limits: Required<CharxLimits>):
     applyZip64Extra(bytes.subarray(nameStart + nameLen, nameStart + nameLen + extraLen), entry);
     if (!isDirectory) {
       if (entry.uncompressedSize > limits.maxFileBytes) {
-        throw fail(`zip 条目解压后 ${entry.uncompressedSize} 字节超过单文件上限 ${limits.maxFileBytes}：${path}`);
+        throw fail(`zip entry uncompressed size ${entry.uncompressedSize} bytes exceeds the per-file limit ${limits.maxFileBytes}: ${path}`);
       }
       totalUncompressed += entry.uncompressedSize;
       if (totalUncompressed > limits.maxTotalBytes) {
-        throw fail(`zip 解压总量超过上限 ${limits.maxTotalBytes} 字节，拒绝导入（疑似 zip bomb）`);
+        throw fail(`zip total uncompressed size exceeds the limit (总量超过上限) ${limits.maxTotalBytes} bytes, import rejected (possible zip bomb)`);
       }
     }
     entries.push(entry);
@@ -211,24 +211,24 @@ function readCentralDirectory(bytes: Uint8Array, limits: Required<CharxLimits>):
   return entries;
 }
 
-/** 第二阶段：逐条解压并校验 CRC 与大小。 */
+/** Phase two: extract each entry and verify its CRC and size. */
 function extractEntry(bytes: Uint8Array, entry: CentralEntry, limits: Required<CharxLimits>): Uint8Array {
   const pos = entry.localOffset;
-  if (!signatureAt(bytes, pos, 0x04034b50)) throw fail(`zip 本地文件头签名非法：${entry.path}`);
-  if (pos + 30 > bytes.length) throw fail(`zip 本地文件头截断：${entry.path}`);
+  if (!signatureAt(bytes, pos, 0x04034b50)) throw fail(`invalid zip local file header signature: ${entry.path}`);
+  if (pos + 30 > bytes.length) throw fail(`zip local file header is truncated: ${entry.path}`);
   const nameLen = u16(bytes, pos + 26);
   const extraLen = u16(bytes, pos + 28);
   const dataStart = pos + 30 + nameLen + extraLen;
   const dataEnd = dataStart + entry.compressedSize;
-  if (dataEnd > bytes.length) throw fail(`zip 条目数据越界：${entry.path}`);
+  if (dataEnd > bytes.length) throw fail(`zip entry data is out of bounds (越界): ${entry.path}`);
   let localName: string;
   try {
     localName = new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(pos + 30, pos + 30 + nameLen));
   } catch {
-    throw fail(`zip 本地文件名不是合法 UTF-8：${entry.path}`);
+    throw fail(`zip local file name is not valid UTF-8: ${entry.path}`);
   }
   if (validateEntryPath(localName).path !== entry.path) {
-    throw fail(`zip 本地文件名与中央目录不一致：${localName} vs ${entry.path}`);
+    throw fail(`zip local file name does not match the central directory (中央目录): ${localName} vs ${entry.path}`);
   }
   const compressed = bytes.subarray(dataStart, dataEnd);
   let data: Uint8Array;
@@ -236,21 +236,21 @@ function extractEntry(bytes: Uint8Array, entry: CentralEntry, limits: Required<C
     data = new Uint8Array(compressed);
   } else {
     try {
-      // maxOutputLength 在解压中途截断 zip bomb，不等全部展开。
+      // maxOutputLength cuts off a zip bomb mid-inflation instead of waiting for it to fully expand.
       data = inflateRawSync(compressed, { maxOutputLength: limits.maxFileBytes });
     } catch (err) {
-      throw fail(`zip 条目解压失败：${entry.path}（${err instanceof Error ? err.message : String(err)}）`);
+      throw fail(`zip entry decompression failed: ${entry.path} (${err instanceof Error ? err.message : String(err)})`);
     }
     data = new Uint8Array(data);
   }
   if (data.length !== entry.uncompressedSize) {
-    throw fail(`zip 条目大小不一致：${entry.path}（声明 ${entry.uncompressedSize}，实际 ${data.length}）`);
+    throw fail(`zip entry size mismatch: ${entry.path} (declared ${entry.uncompressedSize}, actual ${data.length})`);
   }
-  if (crc32(data) !== entry.crc) throw fail(`zip 条目 CRC 校验失败：${entry.path}`);
+  if (crc32(data) !== entry.crc) throw fail(`zip entry CRC check failed: ${entry.path}`);
   return data;
 }
 
-/** 卡内 assets 引用到的包内路径（embeded:// 为规范拼写，兼容 embedded:// 与 __asset:）。 */
+/** In-package paths referenced by the card's assets (embeded:// is the spec spelling; embedded:// and __asset: are accepted for compatibility). */
 function referencedAssetPaths(card: CharacterCard): string[] {
   const assets = Array.isArray(card.data.assets) ? card.data.assets : [];
   const paths: string[] = [];
@@ -267,15 +267,15 @@ function referencedAssetPaths(card: CharacterCard): string[] {
 }
 
 /**
- * 解析 CHARX：根目录 card.json 为角色卡（V3 canonical，V2/V1 亦容忍读入），
- * 其余文件原样保留。路径/加密/符号链接/超限任一命中整包拒绝。
- * assets 引用缺失只报告（missingAssets），不拒绝——规范允许应用忽略不可达资产。
+ * Parse a CHARX: card.json at the root is the character card (V3 canonical; V2/V1 are also tolerated on read),
+ * and the remaining files are kept as-is. Any path/encryption/symlink/limit hit rejects the whole package.
+ * Missing referenced assets are only reported (missingAssets), not rejected -- the spec allows apps to ignore unreachable assets.
  */
 export function parseCharx(input: Uint8Array, limits: CharxLimits = {}): ParseCharxResult {
   const merged = { ...DEFAULT_LIMITS, ...limits };
   const entries = readCentralDirectory(input, merged);
   const cardEntry = entries.find((e) => !e.isDirectory && e.path === "card.json");
-  if (!cardEntry) throw fail("CHARX 根目录缺少 card.json（子目录里的 card.json 不算）");
+  if (!cardEntry) throw fail("CHARX root is missing card.json (缺少 card.json; a card.json in a subdirectory does not count)");
   const files: CharxFile[] = [];
   let card: CharacterCard | null = null;
   let sourceFormat = "charx";
@@ -287,7 +287,7 @@ export function parseCharx(input: Uint8Array, limits: CharxLimits = {}): ParseCh
       try {
         text = new TextDecoder("utf-8", { fatal: true }).decode(data);
       } catch {
-        throw fail("card.json 不是合法 UTF-8");
+        throw fail("card.json is not valid UTF-8");
       }
       const parsed = parseCharacterCard(text);
       card = parsed.card;
@@ -296,7 +296,7 @@ export function parseCharx(input: Uint8Array, limits: CharxLimits = {}): ParseCh
       files.push({ path: entry.path, data });
     }
   }
-  if (!card) throw fail("CHARX 根目录缺少 card.json");
+  if (!card) throw fail("CHARX root is missing card.json (缺少 card.json)");
   const present = new Set(files.map((f) => f.path));
   const missingAssets = referencedAssetPaths(card).filter((p) => !present.has(p));
   return {
@@ -310,19 +310,19 @@ export function parseCharx(input: Uint8Array, limits: CharxLimits = {}): ParseCh
   };
 }
 
-/** 是否为 zip 容器（本地文件头签名）；供调用方分流 CHARX 与 PNG/JSON。 */
+/** Whether this is a zip container (local file header signature); lets callers route CHARX vs PNG/JSON. */
 export function isCharx(input: Uint8Array): boolean {
   return input.length >= 4 && u32(input, 0) === 0x04034b50;
 }
 
-// ---------- zip 写出 ----------
+// ---------- zip writing ----------
 
 export interface ExportCharxOptions {
-  /** 资产与附带文件（card.json 以外）；与 files/extraFiles 合并，路径不得重复。 */
+  /** Assets and accompanying files (other than card.json); merged with files/extraFiles, paths must not repeat. */
   assets?: CharxFile[];
   files?: CharxFile[];
   extraFiles?: CharxFile[];
-  /** zip 条目时间戳，默认固定 1980-01-01 保证导出确定性。 */
+  /** Zip entry timestamp; fixed at 1980-01-01 by default so export is deterministic. */
   date?: Date;
 }
 
@@ -334,8 +334,8 @@ function dosDateTime(date: Date): { time: number; day: number } {
 }
 
 /**
- * 导出 CHARX：card.json 写 V3 信封（V2/V1 输入升信封，data 与未知字段原样保留），
- * assets/extraFiles 原样写回。路径经与导入相同的校验，card.json 不得被占用。
+ * Export a CHARX: card.json is written with the V3 envelope (V2/V1 input is upgraded to that envelope, with data and unknown fields kept as-is),
+ * and assets/extraFiles are written back as-is. Paths go through the same validation as on import, and card.json must not be taken.
  */
 export function exportCharx(card: CharacterCard, options: ExportCharxOptions = {}): Uint8Array {
   const parsed = parseCharacterCard(card).card;
@@ -345,8 +345,8 @@ export function exportCharx(card: CharacterCard, options: ExportCharxOptions = {
   const seen = new Set(["card.json"]);
   for (const file of [...(options.files ?? []), ...(options.assets ?? []), ...(options.extraFiles ?? [])]) {
     const { path, isDirectory } = validateEntryPath(file.path);
-    if (isDirectory) throw fail(`导出路径不得为目录：${file.path}`);
-    if (seen.has(path)) throw fail(`导出路径重复或占用 card.json：${path}`);
+    if (isDirectory) throw fail(`export path must not be a directory: ${file.path}`);
+    if (seen.has(path)) throw fail(`export path is a duplicate (重复) or takes card.json: ${path}`);
     seen.add(path);
     entries.push({ path, data: file.data instanceof Uint8Array ? file.data : new Uint8Array(file.data) });
   }
@@ -368,7 +368,7 @@ export function exportCharx(card: CharacterCard, options: ExportCharxOptions = {
     const lv = new DataView(local.buffer);
     lv.setUint32(0, 0x04034b50, true);
     lv.setUint16(4, 20, true); // version needed
-    lv.setUint16(6, 0x0800, true); // UTF-8 文件名
+    lv.setUint16(6, 0x0800, true); // UTF-8 file name
     lv.setUint16(8, method, true);
     lv.setUint16(10, time, true);
     lv.setUint16(12, day, true);
@@ -392,7 +392,7 @@ export function exportCharx(card: CharacterCard, options: ExportCharxOptions = {
     cv.setUint32(20, compressed.length, true);
     cv.setUint32(24, entry.data.length, true);
     cv.setUint16(28, name.length, true);
-    cv.setUint32(38, 0o100644 << 16, true); // external attrs：普通文件 0644
+    cv.setUint32(38, 0o100644 << 16, true); // external attrs: regular file 0644
     cv.setUint32(42, offset, true);
     central.set(name, 46);
     centralParts.push(central);

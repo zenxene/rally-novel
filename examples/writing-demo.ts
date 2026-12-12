@@ -1,4 +1,4 @@
-// 二期 demo：完整一章流程（brief → 写章 → 提议 → 批准入 canon）。
+// Phase 2 demo: one full chapter flow (brief -> write chapter -> propose -> approve into canon).
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -20,8 +20,8 @@ upsertChapter(p, { number:1, title:"雾起", status:"draft", body:"沈砚抵达�
 const { proposal, issues } = await proposeCommit(p, 1, { extract: () => [
   { kind:"character.knowledge", characterId:"shen", fact:"长明灯不可熄", evidence:"看见长明灯" },
 ]});
-console.log("\n提议:", proposal.id, "门禁问题:", issues.length);
-console.log("批准前台账知情:", p.ledger.characters[0].knowledge);
+console.log("\nProposal:", proposal.id, "gate issues:", issues.length);
+console.log("Ledger knowledge before approval:", p.ledger.characters[0].knowledge);
 approveProposal(p, proposal.id);
-console.log("批准后台账知情:", p.ledger.characters[0].knowledge);
-console.log("项目目录:", dir);
+console.log("Ledger knowledge after approval:", p.ledger.characters[0].knowledge);
+console.log("Project directory:", dir);

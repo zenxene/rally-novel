@@ -1,37 +1,37 @@
 # rally-novel
 
-宿主无关的小说写作插件包（@rally/novel），Rally / deepseek-harness 双适配。酒馆生态（角色卡 / 世界书 / 预设）以兼容层接入，agent 写作流程以 skills 与状态工具接入，前端是 Rally tab 工作面中的一个写作面。
+A host-agnostic novel-writing plugin package (@rally/novel) with dual adapters for Rally / deepseek-harness. The tavern ecosystem (character cards / world books / presets) plugs in through a compatibility layer, the agent writing workflow through skills and state tools, and the frontend is a writing surface inside Rally's tab workspace.
 
-## 定位
+## Positioning
 
-- **不是独立写作器**：agent 运行时、模型接入、记忆与插件系统由宿主提供，本包不重做。
-- **不是 Rally 本体功能**：写作是垂直场景，独立 repo、独立版本、独立开关；只经宿主公开插件面接入（工作面 / 工具 / 上下文组装 / 批准流），不 import 任一宿主内部模块；dsh 适配层见 adapters/dsh/。
-- **生态入口是数据**：用户带着角色卡和世界书进来，导入无损、导出完整是本包的差异化——设定库导出残缺是全行业短板。
+- **Not a standalone writing app**: the agent runtime, model access, memory, and plugin system are provided by the host; this package does not rebuild them.
+- **Not a Rally core feature**: writing is a vertical scenario — separate repo, separate versioning, separate on/off switch. It plugs in only through the host's public plugin surface (workspace surface / tools / context assembly / approval flow) and never imports any host's internal modules; for the dsh adapter layer, see adapters/dsh/.
+- **The ecosystem entry point is data**: users arrive carrying character cards and world books; lossless import and complete export are this package's differentiator — incomplete setting-library export is an industry-wide shortcoming.
 
-## 架构五层
+## Five-layer architecture
 
-| 层 | 目录 | 职责 |
+| Layer | Directory | Responsibility |
 |---|---|---|
-| 兼容层 | `compat/` | 角色卡 V2/V3、世界书、预设的导入导出，extensions 无损透传。纯数据转换，无 UI、无运行时依赖 |
-| 组装引擎 | `engine/` | World Info 的 Rally 版：触发、token 预算、插入位置、递归；预算溢出显式报告，组装结果可检视 |
-| 状态工具 | `tools/` | 台账（人物/伏笔/时间线/知情）、大纲、滚动摘要的受控读写与校验；写前 brief、写后 commit、审查门禁 |
-| 流程 skills | `skills/` | 编剧/写手/审校分工、章节流程、文风宪法模板。纯提示词与流程 |
-| 写作工作面 | `surface/` | 章节树、编辑器、设定库、组装预览，注册进 Rally tab 工作面 |
+| Compatibility layer | `compat/` | Import/export of character cards V2/V3, world books, and presets, with lossless pass-through of extensions. Pure data conversion, no UI, no runtime dependencies |
+| Assembly engine | `engine/` | Rally's take on World Info: triggering, token budget, insertion positions, recursion; budget overflow is reported explicitly and assembly results are inspectable |
+| State tools | `tools/` | Controlled read/write and validation of ledgers (characters/foreshadowing/timeline/knowledge), outline, and rolling summaries; pre-write brief, post-write commit, review gates |
+| Workflow skills | `skills/` | Planner/writer/reviewer division of labor, chapter workflow, style constitution template. Pure prompts and process |
+| Writing surface | `surface/` | Chapter tree, editor, setting library, assembly preview, registered into Rally's tab workspace |
 
-详见 [docs/architecture.md](docs/architecture.md)。
+See [docs/architecture.md](docs/architecture.md) for details.
 
-## MVP 三期
+## MVP in three phases
 
-- **一期（证明管线）**：角色卡/世界书导入 + 组装引擎 + 组装预览，导出无损。验收：真实酒馆卡导入→组装→导出→回酒馆可用。
-- **二期（能写）**：章节编辑面 + 台账工具 + 写前 brief/写后 commit，台账增量由 AI 提议、人批准入 canon。验收：连写 5 章人物/伏笔不漂移。
-- **三期（好用）**：skills 流程包、审校门禁、预设兼容。验收：新用户带卡进来 10 分钟能开写。
+- **Phase 1 (prove the pipeline)**: character card/world book import + assembly engine + assembly preview, lossless export. Acceptance: a real tavern card goes import → assemble → export → usable back in the tavern.
+- **Phase 2 (able to write)**: chapter editing surface + ledger tools + pre-write brief/post-write commit; ledger increments are proposed by the AI and enter canon only with human approval. Acceptance: 5 consecutive chapters with no drift in characters/foreshadowing.
+- **Phase 3 (pleasant to use)**: skills workflow package, review gates, preset compatibility. Acceptance: a new user arriving with a card can start writing within 10 minutes.
 
-每期独立可发布；宿主接口以双适配收敛（Rally 三接口待本体、dsh 适配层已落地）。
+Each phase is independently releasable; host interfaces converge through the dual adapters (Rally's three interfaces still pending in the core, the dsh adapter layer already landed).
 
-## 与 Rally 的关系
+## Relationship to Rally
 
-Rally 是 agent 底座，本包是其工作面插件。Rally 本体只新增三个接口的最小实现；本包的迭代、发布、issue 都在本 repo。接口稳定且验证成立后，再决定长期独立还是并入本体——合并只是搬目录，拆分难得多，所以先独立。
+Rally is the agent base; this package is its workspace-surface plugin. Rally core only adds the minimal implementation of three interfaces; this package's iteration, releases, and issues all live in this repo. Once the interfaces are stable and validated, we can decide whether to stay independent long-term or merge into the core — merging is just moving a directory, splitting is much harder, so independent first.
 
-## 状态
+## Status
 
-一期已实现：compat 导入导出 + engine 组装引擎 + 预览，真实样本往返无损。二期已实现（tools）：纯文本项目模型（一章一 Markdown + bible/ + 台账 JSON）、台账/大纲/滚动摘要、写前 brief、写后 commit 提议与 canon 门禁（未批准不落盘）、一致性审查；连写 5 章端到端测试通过。三期已实现：skills 流程包（编剧/写手/审校 + 文风宪法模板 + 章节流程）、审校门禁（知情泄漏/禁止揭晓/伏笔超期/时间线/专名/重复段落，结构化报告并入 commit 门禁）、ST 预设兼容（槽位管线→组装槽位、采样透传、导出无损）、项目全量导出包往返。surface 仅宿主无关接口定义与最小原型模型（Rally 三接口尚不存在）；dsh 适配层已实现工具/skills/context/批准流对接（mock 测试，API 待本地最新版复核），打包已修（@rally/novel + exports + dist，file: 依赖实测可 import）；事实提取/摘要生成为注入接口，未接真实模型。
+Phase 1 is implemented: compat import/export + engine assembly engine + preview, with lossless round-trips on real samples. Phase 2 is implemented (tools): a plain-text project model (one Markdown file per chapter + bible/ + ledger JSON), ledgers/outline/rolling summaries, pre-write brief, post-write commit proposals with a canon gate (nothing is written to disk before approval), and consistency review; the 5-chapter end-to-end test passes. Phase 3 is implemented: the skills workflow package (planner/writer/reviewer + style constitution template + chapter workflow), review gates (knowledge leakage/forbidden reveals/overdue foreshadowing/timeline/proper nouns/duplicate paragraphs, with structured reports folded into the commit gate), ST preset compatibility (slot pipeline → assembly slots, sampling pass-through, lossless export), and full project export-package round-trip. The surface is only host-agnostic interface definitions plus a minimal prototype model (Rally's three interfaces do not exist yet); the dsh adapter layer implements tools/skills/context/approval-flow integration (mock tests; API still to be re-checked against the latest local version), and packaging is fixed (@rally/novel + exports + dist, verified importable via a file: dependency). Fact extraction/summary generation are injected interfaces, not yet wired to a real model.

@@ -1,17 +1,17 @@
-# tools 状态工具
+# tools — state tools
 
-一致性状态的受控读写面，注册为 Rally 工具供 agent 调用。
+The controlled read/write surface for consistency state, registered as Rally tools for the agent to call.
 
-职责：台账（人物/伏笔/时间线/知情）、大纲锚点、滚动摘要；写前 brief、写后 commit 事实增量提议、审查门禁（信息隔离/伏笔超期/时间线矛盾）。
+Responsibilities: ledgers (characters/foreshadowing/timeline/knowledge), outline anchors, rolling summaries; pre-write brief, post-write commit fact-increment proposals, review gates (information isolation/overdue foreshadowing/timeline contradictions).
 
-边界：agent 只能经工具改状态；canon 变更先 proposal 附证据、人批准后落盘，未批准不生效。工具输出限长，禁止无上限倾倒上下文。
+Boundaries: the agent may change state only through tools; canon changes start as a proposal with evidence and are written to disk only after human approval — unapproved changes do not take effect. Tool output is length-capped; unbounded context dumps are forbidden.
 
-## 二期实现
+## Phase 2 implementation
 
-- `project.ts` 项目模型：`project.json` + `chapters/NNNN-标题.md` + `bible/` + `ledger.json`/`outline.json`/`summaries.json`/`proposals.json`，纯文本 git 友好。
-- `ledger.ts` 台账校验：引用完整性、状态机、伏笔超期、时间线倒置。
-- `brief.ts` 写前 brief：大纲锚点 + 相关台账 + 世界书组装（复用 engine）+ 滚动摘要 + 上章结尾。
-- `commit.ts` 写后提议与门禁：证据须逐字出自本章原文，批准才入 canon 落盘，拒绝/未批准台账不变。
-- `summary.ts` 滚动摘要存取与预算裁剪，生成由外部模型注入。
-- `review.ts` 审校门禁：知情泄漏/禁止揭晓/伏笔超期/时间线/专名/重复段落，结构化报告（级别/位置/证据/建议），并入 commit 门禁。
-- `bundle.ts` 全量导出包：章节+bible+台账+大纲+摘要+角色卡/世界书（ST 形态），再导入往返。
+- `project.ts` project model: `project.json` + `chapters/NNNN-标题.md` + `bible/` + `ledger.json`/`outline.json`/`summaries.json`/`proposals.json`, plain text and git-friendly.
+- `ledger.ts` ledger validation: referential integrity, state machines, overdue foreshadowing, timeline inversion.
+- `brief.ts` pre-write brief: outline anchors + relevant ledgers + world book assembly (reusing engine) + rolling summaries + the previous chapter's ending.
+- `commit.ts` post-write proposals and gate: evidence must come verbatim from this chapter's text; only approval enters canon and writes to disk; rejection/non-approval leaves the ledger unchanged.
+- `summary.ts` rolling summary storage and budget trimming; generation is injected by an external model.
+- `review.ts` review gate: knowledge leakage/forbidden reveals/overdue foreshadowing/timeline/proper nouns/duplicate paragraphs, structured report (level/location/evidence/suggestion), folded into the commit gate.
+- `bundle.ts` full export package: chapters+bible+ledgers+outline+summaries+character cards/world books (ST form), re-import round-trip.

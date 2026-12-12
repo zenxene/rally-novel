@@ -1,4 +1,4 @@
-// compat 兼容层汇总导出：角色卡与世界书的纯数据转换，零运行时依赖。
+// compat layer barrel export: pure data conversion for character cards and world books, zero runtime dependencies.
 
 export type { CharacterCard, CharxFile, DynamicFinding, ParseCardResult, ParseCharxResult, WorldBook, WorldEntry } from "./types.ts";
 export { parseCharx, exportCharx, isCharx } from "./charx.ts";

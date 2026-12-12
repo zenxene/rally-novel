@@ -1,11 +1,11 @@
-// surface 宿主无关接口期望形状 + 最小原型。
-// 双宿主：Rally（三接口待本体实现）与 deepseek-harness（adapters/dsh 已对接
-// 工具/skills/context/批准流，surface tab 待做）。命名不绑定任一宿主。
+// Host-agnostic surface interface shapes + minimal prototype.
+// Two hosts: Rally (the three interfaces await implementation in the host itself) and deepseek-harness (adapters/dsh already wires up
+// tools/skills/context/approval flow; the surface tab is still to do). Naming is not bound to either host.
 import type { NovelProject } from "../tools/project.ts";
 
 export interface Disposable { dispose(): void }
-/** 宿主提供：主题 token、流式渲染、工作面/tab 生命周期。 */
-export interface HostSurfaceContext { /* 宿主注入，形状由各适配层收窄 */ }
+/** Provided by the host: theme tokens, streaming rendering, work-surface/tab lifecycle. */
+export interface HostSurfaceContext { /* injected by the host; shape narrowed by each adapter layer */ }
 export interface SurfaceHandle { dispose(): void }
 export interface HostSurfaceRegistry {
   registerSurface(def: { id: string; title: string; icon?: string;
@@ -20,16 +20,16 @@ export interface HostContextAssemblerRegistry {
   registerAssembler(def: { id: string;
     assemble: (req: { chapter: number }) => Promise<{ text: string; report: unknown }> }): Disposable;
 }
-/** @deprecated 旧 Rally 专名，保留别名兼容；新代码用 Host* 命名。 */
+/** @deprecated Old Rally-specific name, kept as a compatibility alias; new code should use the Host* names. */
 export type SurfaceHost = HostSurfaceContext;
-/** @deprecated 见 HostSurfaceRegistry。 */
+/** @deprecated See HostSurfaceRegistry. */
 export type SurfaceRegistry = HostSurfaceRegistry;
-/** @deprecated 见 HostToolRegistry。 */
+/** @deprecated See HostToolRegistry. */
 export type ToolRegistry = HostToolRegistry;
-/** @deprecated 见 HostContextAssemblerRegistry。 */
+/** @deprecated See HostContextAssemblerRegistry. */
 export type ContextAssemblerRegistry = HostContextAssemblerRegistry;
 
-/** 最小原型：把项目投影成工作面可渲染的模型（章节树/台账计数/待审 proposal）。纯函数，无 UI。 */
+/** Minimal prototype: project the project into a model the work surface can render (chapter tree / ledger counts / proposals awaiting review). Pure function, no UI. */
 export function buildSurfaceModel(p: NovelProject) {
   return {
     title: p.meta.title,

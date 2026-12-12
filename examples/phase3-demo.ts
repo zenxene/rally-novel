@@ -1,4 +1,4 @@
-// 三期 demo：预设导入 → 写章 → 审校门禁 → commit → 全量导出往返。
+// Phase 3 demo: preset import -> write chapter -> review gate -> commit -> full export round-trip.
 import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -13,12 +13,12 @@ import { exportProjectBundle, importProjectBundle } from "../tools/bundle.ts";
 
 const fixture = (n: string) => JSON.parse(readFileSync(new URL(`../compat/fixtures/${n}`, import.meta.url), "utf8"));
 
-// 1) 预设兼容：ST 预设 → 组装槽位
+// 1) Preset compat: ST preset -> assembly slots
 const preset = parsePreset(fixture("sample-preset.json"));
-console.log("预设槽位:", presetToAssemblySlots(preset).map(s => `${s.source}->${s.position}`).join(" | "));
-console.log("采样透传:", preset.sampling["temperature"], "动态登记:", JSON.stringify(preset.dynamicContent));
+console.log("Preset slots:", presetToAssemblySlots(preset).map(s => `${s.source}->${s.position}`).join(" | "));
+console.log("Sampling passthrough:", preset.sampling["temperature"], "dynamic registrations:", JSON.stringify(preset.dynamicContent));
 
-// 2) 建项目（带卡+世界书进来）→ brief → 写章（故意埋知情泄漏）
+// 2) Create the project (bringing card + world book in) -> brief -> write chapter (with a deliberate knowledge leak)
 const dir = mkdtempSync(join(tmpdir(), "rally-novel-p3-demo-"));
 const p = initProject(dir, "雾港长明");
 const card = parseCharacterCard(fixture("sample-card.json")).card;
@@ -32,22 +32,22 @@ saveProject(p);
 console.log("\n" + buildBrief(p, 1).text.split("\n").slice(0, 6).join("\n"));
 upsertChapter(p, { number: 1, title: "雾起", status: "draft", body: "沈砚抵达雾港，看见长明灯。\n\n沈砚说：「灯芯要喂血，我早知道。」" });
 
-// 3) 审校门禁：泄漏被拦，commit 不入 canon
+// 3) Review gate: the leak is blocked, commit does not enter canon
 console.log("\n" + formatReview(reviewChapter(p, 1)));
 const bad = await proposeCommit(p, 1, { extract: () => [
   { kind: "character.knowledge", characterId: "shen", fact: "长明灯不可熄", evidence: "看见长明灯" },
 ]});
-console.log("commit 门禁 error:", approveProposal(p, bad.proposal.id).filter(i => i.level === "error").map(i => i.code).join(",") || "无");
+console.log("Commit gate errors:", approveProposal(p, bad.proposal.id).filter(i => i.level === "error").map(i => i.code).join(",") || "none");
 
-// 4) 改掉泄漏后正常入 canon，再全量导出往返
+// 4) After fixing the leak it enters canon normally, then a full export round-trip
 upsertChapter(p, { number: 1, title: "雾起", status: "draft", body: "沈砚抵达雾港，看见长明灯。林雾说：「灯芯要喂血。」" });
 const good = await proposeCommit(p, 1, { extract: () => [
   { kind: "character.knowledge", characterId: "shen", fact: "灯芯要喂血", evidence: "灯芯要喂血" },
 ]});
 approveProposal(p, good.proposal.id);
-console.log("\n批准后台账知情:", p.ledger.characters[0].knowledge);
+console.log("\nLedger knowledge after approval:", p.ledger.characters[0].knowledge);
 const bundle = exportProjectBundle(p, { cards: [card] });
 const { project: q, cards } = importProjectBundle(bundle, mkdtempSync(join(tmpdir(), "rally-novel-p3-import-")));
-console.log("导出包文件:", Object.keys(bundle.files).join(", "));
-console.log("往返校验: 章节", q.chapters.length, "台账人物", q.ledger.characters.length,
-  "世界书条目", q.worldBook?.entries.length, "角色卡", cards[0]?.data.name);
+console.log("Export bundle files:", Object.keys(bundle.files).join(", "));
+console.log("Round-trip check: chapters", q.chapters.length, "ledger characters", q.ledger.characters.length,
+  "world book entries", q.worldBook?.entries.length, "character card", cards[0]?.data.name);

@@ -1,7 +1,7 @@
-// 最小 Node 类型垫片：devDependencies 只有 typescript（零依赖优先，见 AGENTS.md），
-// 没有 @types/node 时 tsc 需要这些声明才能通过。只声明本包实际用到的面。
-// 若日后引入 @types/node，删除本文件即可（否则会重复声明）。
-// 注意：这里的 any 是刻意的——垫片不承担类型安全，真正的 API 类型由各层 index.ts 导出。
+// Minimal Node type shims: devDependencies contain only typescript (zero dependencies first; see AGENTS.md),
+// and without @types/node, tsc needs these declarations to pass. Only the surface this package actually uses is declared.
+// If @types/node is introduced later, simply delete this file (otherwise declarations would be duplicated).
+// Note: the any here is deliberate -- the shims carry no type safety; the real API types are exported by each layer's index.ts.
 
 declare const console: {
   log: (...args: any[]) => void;

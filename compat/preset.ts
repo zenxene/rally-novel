@@ -1,7 +1,7 @@
-// SillyTavern 预设兼容：prompts + prompt_order 槽位管线 → 组装槽位配置。
-// 预设生态实质是提示词片段库分发；采样参数只透传标注，不参与组装决策。
-// 导出无损：raw 深拷贝为底，槽位改动写回对应 prompt/order，未知字段不销毁。
-// 动态内容（EJS/变量宏等）只登记标注不执行，与角色卡同一原则。
+// SillyTavern preset compatibility: the prompts + prompt_order slot pipeline -> assembly slot configuration.
+// The preset ecosystem is essentially distribution of prompt-fragment libraries; sampling parameters are only passed through and annotated, and take no part in assembly decisions.
+// Export is lossless: the raw deep copy is the base, slot changes are written back to the corresponding prompt/order, and unknown fields are not destroyed.
+// Dynamic content (EJS / variable macros, etc.) is only registered and annotated, never executed -- the same principle as for character cards.
 
 export interface PresetSlot {
   identifier: string;
@@ -9,29 +9,29 @@ export interface PresetSlot {
   role: string;
   content: string;
   enabled: boolean;
-  /** prompt_order 中的顺序（0 起）；不在 order 中的槽位排在末尾并标注。 */
+  /** Position in prompt_order (0-based); slots not in the order sort last and are flagged. */
   order: number;
   inOrder: boolean;
-  /** marker 槽位是占位符（worldInfo/chatHistory 等），内容由组装引擎填充。 */
+  /** A marker slot is a placeholder (worldInfo/chatHistory, etc.); its content is filled in by the assembly engine. */
   marker: boolean;
   systemPrompt: boolean;
   injectionPosition?: number;
   injectionDepth?: number;
   injectionOrder?: number;
-  /** 原始 prompt 深拷贝，未知字段靠它无损合并回。 */
+  /** Deep copy of the raw prompt; unknown fields are merged back losslessly from it. */
   raw: Record<string, any>;
 }
 export interface Preset {
   name?: string;
   slots: PresetSlot[];
-  /** 采样参数透传（temperature/top_p 等），仅标注，不改写。 */
+  /** Sampling parameters passed through (temperature/top_p, etc.); annotated only, never rewritten. */
   sampling: Record<string, any>;
-  /** 动态内容登记（只标注不执行）：identifier + 类别。 */
+  /** Registered dynamic content (annotated only, never executed): identifier + kind. */
   dynamicContent: { identifier: string; kind: string }[];
   raw: Record<string, any>;
 }
 
-/** ST 预设顶层采样/行为参数键；其余顶层键经 raw 透传。 */
+/** Top-level sampling/behaviour parameter keys of an ST preset; other top-level keys pass through via raw. */
 const SAMPLING_KEYS = [
   "temperature", "frequency_penalty", "presence_penalty", "top_p", "top_k", "top_a",
   "min_p", "repetition_penalty", "openai_max_context", "openai_max_tokens",
@@ -41,7 +41,7 @@ const SAMPLING_KEYS = [
   "wi_format", "scenario_format", "personality_format", "group_nudge_prompt",
   "stream_openai", "seed", "n",
 ];
-/** 已知 marker/系统槽位 → Rally 组装槽位语义。 */
+/** Known marker/system slots -> Rally assembly slot semantics. */
 const SLOT_POSITIONS: Record<string, string> = {
   main: "system",
   nsfw: "system",
@@ -66,11 +66,11 @@ function detectDynamic(identifier: string, content: string): { identifier: strin
   return out;
 }
 
-/** 导入 ST 预设（对象或 JSON 字符串）。prompt_order 取 character_id=100001（全局）优先，否则第一组。 */
+/** Import an ST preset (object or JSON string). For prompt_order, character_id=100001 (global) is preferred, otherwise the first group. */
 export function parsePreset(input: string | object): Preset {
   const rawIn = typeof input === "string" ? JSON.parse(input) : input;
   if (!isObj(rawIn) || !Array.isArray(rawIn.prompts))
-    throw new Error("parsePreset: 不是 ST 预设（缺 prompts 数组）");
+    throw new Error("parsePreset: not an ST preset (missing prompts array)");
   const raw = clone(rawIn);
   const orderGroups: any[] = Array.isArray(raw.prompt_order) ? raw.prompt_order : [];
   const group = orderGroups.find(g => g?.character_id === 100001) ?? orderGroups[0];
@@ -115,7 +115,7 @@ export interface AssemblySlot {
   marker: boolean;
   injectionDepth?: number;
 }
-/** 映射为组装槽位配置：只含启用槽位、按 order 排序；marker 保留占位待引擎填充。 */
+/** Map to assembly slot configuration: enabled slots only, sorted by order; markers keep their placeholder for the engine to fill. */
 export function presetToAssemblySlots(preset: Preset): AssemblySlot[] {
   return preset.slots.filter(s => s.enabled).map(s => ({
     position: SLOT_POSITIONS[s.identifier] ?? (s.injectionPosition === 1 ? "in_chat" : "system"),
@@ -127,7 +127,7 @@ export function presetToAssemblySlots(preset: Preset): AssemblySlot[] {
   }));
 }
 
-/** 导出回 ST 预设：raw 为底，槽位 content/enabled/order 改动写回，未知字段与采样参数原样。 */
+/** Export back to an ST preset: raw is the base, slot content/enabled/order changes are written back, unknown fields and sampling parameters stay as-is. */
 export function exportPreset(preset: Preset): Record<string, any> {
   const out = clone(preset.raw);
   const byId = new Map(preset.slots.map(s => [s.identifier, s]));
@@ -140,7 +140,7 @@ export function exportPreset(preset: Preset): Record<string, any> {
     merged.name = slot.name;
     return merged;
   });
-  // 槽位新增（raw 中不存在）追加
+  // Append slots that are new (not present in raw)
   const existing = new Set(out.prompts.map((p: any) => String(p.identifier)));
   for (const s of preset.slots) if (!existing.has(s.identifier))
     out.prompts.push({ ...clone(s.raw), identifier: s.identifier, name: s.name, role: s.role, content: s.content });

@@ -1,17 +1,19 @@
-# 章节流程总览
+# Chapter workflow overview
 
-一章的完整流水线。Skill 管流程，tools 管状态；canon 权威归人。
+The complete pipeline for one chapter. Skills govern the process, tools govern the state; canon authority belongs to the human.
 
 ```text
-编剧规划 ──► 写前 brief ──► 写手写章 ──► 审校 ──► commit 提议 ──► 人批准 ──► 入 canon
- (大纲/伏笔)   (tools/brief)  (正文+提议)  (review)   (tools/commit)            (台账+摘要)
+Planner planning ──► Pre-write brief ──► Writer writes ──► Review ──► commit proposal ──► Human approval ──► Into canon
+ (outline/foreshadowing) (tools/brief)    (text+proposals)  (review)   (tools/commit)                    (ledgers+summary)
 ```
 
-1. **规划**（novel-planner）：章纲节拍、信息释放三档、伏笔埋/收排期，作者确认。
-2. **brief**（tools）：大纲锚点 + 禁止揭晓 + 相关台账 + 世界书组装 + 滚动摘要 + 上章结尾，限长可检视。
-3. **写章**（novel-writer）：按 brief 与文风宪法产出正文 + 事实增量提议（逐字证据）。
-4. **审校**（novel-reviewer + tools/review）：确定性检查（知情泄漏/禁止揭晓/伏笔超期/时间线/专名/重复段落）+ 节奏文风判断；error 清零才进下一步。
-5. **commit**（tools）：提议过门禁（证据在原文、状态机合法、审校 error 为零），作者批准后入 canon 并落盘；拒绝则台账不变。
-6. **收尾**：更新章节摘要与全局摘要；超期伏笔处置；大纲节点状态推进。
+1. **Planning** (novel-planner): chapter-outline beats, three tiers of information release, foreshadowing plant/payoff scheduling; confirmed by the author.
+2. **brief** (tools): outline anchors + forbidden reveals + relevant ledgers + world book assembly + rolling summaries + the previous chapter's ending; length-capped and inspectable.
+3. **Writing** (novel-writer): from the brief and the style constitution, produce the chapter text + fact-increment proposals (verbatim evidence).
+4. **Review** (novel-reviewer + tools/review): deterministic checks (knowledge leakage/forbidden reveals/overdue foreshadowing/timeline/proper nouns/duplicate paragraphs) + pacing and style judgment; errors must reach zero before the next step.
+5. **commit** (tools): proposals pass the gate (evidence present in the text, legal state machine, zero review errors); after author approval they enter canon and are written to disk; rejection leaves the ledger unchanged.
+6. **Wrap-up**: update the chapter summary and global summary; dispose of overdue foreshadowing; advance outline node states.
 
-新用户带卡开写路径（10 分钟验收）：导入角色卡/世界书 → 建项目 → 编剧出第一章纲 → brief → 写章 → 审校 → 批准入 canon。
+The arrive-with-a-card-and-start-writing path for new users (10-minute acceptance): import character card/world book → create project → planner drafts the first chapter outline → brief → write → review → approve into canon.
+
+Chinese scenario note （中文场景）: 带卡开写、连写多章不漂移，是本流程的验收场景；中文写作时专名/称呼以台账词表为准。

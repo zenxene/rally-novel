@@ -1,12 +1,12 @@
-// tools 数据模型：台账 / 大纲 / 章节 / proposal。纯数据，git 友好可 diff。
+// Tools data model: ledger / outline / chapters / proposals. Plain data, git-friendly and diffable.
 export type CharacterStatus = "alive" | "dead" | "missing" | "unknown";
 export interface Relation { to: string; kind: string; note?: string }
 export interface StateRecord { chapter: number; field: string; from?: string; to: string; evidence?: string }
 export interface Character {
   id: string; name: string; aliases: string[]; traits: string[];
   status: CharacterStatus;
-  state: Record<string, string>; // location / health / mood 等随章字段
-  knowledge: string[]; // 知情集合（事实 id 或短句）
+  state: Record<string, string>; // per-chapter fields such as location / health / mood
+  knowledge: string[]; // knowledge set (fact ids or short phrases)
   relations: Relation[];
   history: StateRecord[];
 }
@@ -17,7 +17,7 @@ export interface Foreshadow {
 }
 export interface TimelineEvent {
   id: string; description: string;
-  /** 故事内时间序（数字越大越晚）；与 revealedChapter 分开记。 */
+  /** In-story chronological order (larger = later); recorded separately from revealedChapter. */
   storyOrder: number; storyTimeLabel?: string;
   revealedChapter: number; participants: string[];
 }
@@ -60,7 +60,7 @@ export interface Proposal {
   status: "pending" | "approved" | "rejected";
   createdAt: string; decidedAt?: string;
 }
-/** 事实提取由外部模型注入；工具只校验提议结构与证据，不生成。 */
+/** Fact extraction is injected by an external model; the tool only validates proposal structure and evidence, and does not generate. */
 export interface FactExtractor {
   extract(input: { chapter: number; text: string; ledger: Ledger }): Promise<FactChange[]> | FactChange[];
 }

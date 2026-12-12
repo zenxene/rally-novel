@@ -9,8 +9,8 @@ export const outlineForChapter = (nodes: OutlineNode[], chapter: number) =>
 export function validateOutline(nodes: OutlineNode[]): string[] {
   const errs: string[] = []; const seen = new Set<string>();
   for (const n of flattenOutline(nodes)) {
-    if (seen.has(n.id)) errs.push(`大纲节点 id 重复: ${n.id}`); seen.add(n.id);
-    if (n.level === "chapter" && n.chapterNumber === undefined) errs.push(`章纲 ${n.id} 缺 chapterNumber`);
+    if (seen.has(n.id)) errs.push(`Duplicate outline node id: ${n.id}`); seen.add(n.id);
+    if (n.level === "chapter" && n.chapterNumber === undefined) errs.push(`Chapter outline ${n.id} is missing chapterNumber`);
   }
   return errs;
 }

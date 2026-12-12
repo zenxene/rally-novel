@@ -1,9 +1,9 @@
-// dsh 适配层：把宿主无关逻辑层注册进 deepseek-harness。
-// 映射（线上旧版为准，待本地最新版复核）：
-//   tools 台账/brief/commit/审校 -> ctx.tools.register(defineTool(...))
-//   skills 三件套 -> skill-filesystem 发现（本层只声明目录清单）
-//   engine 组装 -> context 注入（仅写作会话，避免污染普通对话）
-//   commit canon 门禁 -> interaction/ui-approval 批准流，无批准流不自动入 canon
+// dsh adapter layer: registers the host-agnostic logic layer into deepseek-harness.
+// Mapping (based on the older online version; to be re-verified against the latest local version):
+//   tools ledger/brief/commit/review -> ctx.tools.register(defineTool(...))
+//   the three skills -> skill-filesystem discovery (this layer only declares the directory manifest)
+//   engine assembly -> context injection (writing sessions only, to avoid polluting ordinary conversation)
+//   commit canon gate -> interaction/ui-approval approval flow; without an approval flow nothing auto-enters canon
 import { assemble } from "../../engine/assemble.ts";
 import { buildBrief } from "../../tools/brief.ts";
 import { approveProposal, proposeCommit, rejectProposal } from "../../tools/commit.ts";
@@ -15,14 +15,14 @@ import type { DshContext, DshToolDefinition } from "./types.ts";
 export type { DshApproval, DshContext, DshToolDefinition } from "./types.ts";
 
 export interface DshAdapterOptions {
-  /** 小说项目目录；或用 getProject 注入已加载项目（测试/宿主托管）。 */
+  /** Novel project directory; or inject an already-loaded project via getProject (tests / host-managed). */
   projectDir?: string;
   getProject?: () => NovelProject;
-  /** 世界书组装预算（token），默认 2048。 */
+  /** World book assembly budget (tokens), default 2048. */
   worldBudgetTokens?: number;
 }
 
-/** skills 发现清单：路径相对包根，宿主 skill-filesystem 扫描 SKILL.md。 */
+/** Skills discovery manifest: paths are relative to the package root; the host skill-filesystem scans for SKILL.md. */
 export const DSH_SKILLS = [
   { name: "novel-planner", path: "skills/novel-planner/SKILL.md" },
   { name: "novel-writer", path: "skills/novel-writer/SKILL.md" },
@@ -37,14 +37,14 @@ export function createDshAdapter(opts: DshAdapterOptions) {
   const project = (): NovelProject => {
     if (opts.getProject) return opts.getProject();
     if (opts.projectDir) return loadProject(opts.projectDir);
-    throw new Error("dsh adapter 需要 projectDir 或 getProject");
+    throw new Error("dsh adapter requires projectDir or getProject");
   };
   let approvalOf = (_ctx?: DshContext) => undefined as DshContext["approval"];
 
   const tools: DshToolDefinition[] = [
     {
       name: "novel_ledger",
-      description: "查询小说台账摘要（人物/未回收伏笔/时间线计数与待审提议）。只读，写 canon 必须走 novel_commit_propose + 人批准。",
+      description: "Query a novel ledger summary (characters / open foreshadows / timeline counts and proposals awaiting review). Read-only; writing canon must go through novel_commit_propose + human approval.",
       inputSchema: obj({}),
       handler: async () => {
         const p = project();
@@ -59,7 +59,7 @@ export function createDshAdapter(opts: DshAdapterOptions) {
     },
     {
       name: "novel_brief",
-      description: "组装某章写前 brief（大纲锚点/禁止揭晓/相关人物/伏笔/世界书组装含预算丢弃报告/滚动摘要/上章结尾）。写章前必调。",
+      description: "Assemble the pre-write brief for a chapter (outline anchor / do-not-reveal items / relevant characters / foreshadows / world book assembly with budget-drop report / rolling summaries / previous chapter ending). Must be called before writing a chapter.",
       inputSchema: obj({ chapter: num }, ["chapter"]),
       handler: async (input) => {
         const brief = buildBrief(project(), Number(input.chapter), { worldBudgetTokens: opts.worldBudgetTokens });
@@ -69,7 +69,7 @@ export function createDshAdapter(opts: DshAdapterOptions) {
     },
     {
       name: "novel_review",
-      description: "对某章跑确定性审校（知情泄漏/禁止揭晓/伏笔超期/时间线/专名/重复段落），只报告不改文。",
+      description: "Run deterministic review on a chapter (knowledge leaks / forbidden reveals / overdue foreshadows / timeline / proper names / duplicate paragraphs); reports only, never edits the text.",
       inputSchema: obj({ chapter: num }, ["chapter"]),
       handler: async (input) => {
         const report = reviewChapter(project(), Number(input.chapter));
@@ -78,7 +78,7 @@ export function createDshAdapter(opts: DshAdapterOptions) {
     },
     {
       name: "novel_commit_propose",
-      description: "登记写后事实增量提议（每条附本章逐字证据）。只登记 proposal 并跑门禁，不入 canon；入 canon 需 novel_commit_decide 经人批准。",
+      description: "Register a post-write fact-delta proposal (each change with verbatim evidence from this chapter). Only registers the proposal and runs the gate; does not enter canon. Entering canon requires novel_commit_decide with human approval.",
       inputSchema: obj({ chapter: num, changes: { type: "array", items: { type: "object" } } }, ["chapter", "changes"]),
       handler: async (input) => {
         const changes = input.changes as FactChange[];
@@ -89,7 +89,7 @@ export function createDshAdapter(opts: DshAdapterOptions) {
     },
     {
       name: "novel_commit_decide",
-      description: "决定一条 canon 提议：approve 必须经宿主批准流由人确认（无批准流时拒绝自动批准），reject 直接驳回。门禁 error 阻断批准。",
+      description: "Decide a canon proposal: approve must be confirmed by a human through the host approval flow (auto-approval is refused when there is no approval flow); reject dismisses it directly. Gate errors block approval.",
       inputSchema: obj({ proposalId: { type: "string" }, decision: { type: "string", enum: ["approve", "reject"] } },
         ["proposalId", "decision"]),
       handler: async (input) => {
@@ -97,13 +97,13 @@ export function createDshAdapter(opts: DshAdapterOptions) {
         const id = String(input.proposalId);
         if (input.decision === "reject") { rejectProposal(p, id); return { proposalId: id, status: "rejected" }; }
         const proposal = p.proposals.find(x => x.id === id);
-        if (!proposal) throw new Error(`proposal 不存在: ${id}`);
+        if (!proposal) throw new Error(`Proposal does not exist: ${id}`);
         const approval = approvalOf();
         if (!approval) return { proposalId: id, status: "pending",
-          error: "宿主无批准流，canon 提议不得自动批准（canon 权威归人）" };
+          error: "Host has no approval flow; a canon proposal must not be auto-approved （不得自动批准） (canon authority belongs to the human)" };
         const ok = await approval.request({
-          title: `批准入 canon：第${proposal.chapter}章 ${proposal.changes.length} 条事实增量`,
-          detail: proposal.changes.map(c => `- ${c.kind}（证据：${c.evidence}）`).join("\n"),
+          title: `Approve into canon: chapter ${proposal.chapter}, ${proposal.changes.length} fact changes`,
+          detail: proposal.changes.map(c => `- ${c.kind} (evidence: ${c.evidence})`).join("\n"),
         });
         if (!ok) { rejectProposal(p, id); return { proposalId: id, status: "rejected" }; }
         const issues = approveProposal(p, id);
@@ -113,7 +113,7 @@ export function createDshAdapter(opts: DshAdapterOptions) {
     },
   ];
 
-  /** context 注入：仅写作会话（writing=true 或带 chapter）才组装世界书，普通对话不污染。 */
+  /** Context injection: only writing sessions (writing=true or carrying a chapter) assemble the world book; ordinary conversation is not polluted. */
   function assembleContext(req: { messages?: string[]; chapter?: number; writing?: boolean }) {
     if (!req.writing && req.chapter === undefined) return { slots: [], report: null };
     const p = project();
@@ -124,7 +124,7 @@ export function createDshAdapter(opts: DshAdapterOptions) {
     return { slots: result.slots, report: result.report };
   }
 
-  /** 注册进 dsh ctx（Cordis 插件 apply 形状；具体签名待本地最新版复核）。 */
+  /** Register into the dsh ctx (Cordis plugin apply shape; exact signature to be re-verified against the latest local version). */
   function apply(ctx: DshContext): void {
     approvalOf = () => ctx.approval ?? ctx.interaction?.approval;
     for (const def of tools) ctx.tools.register(ctx.defineTool ? ctx.defineTool(def) : def);

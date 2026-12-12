@@ -1,5 +1,5 @@
-// 世界书导入导出：entries 数组（character_book 形态）、entries 对象字典（ST 导出）统一规范化；
-// 导出还原 ST 形态 entries 数组，raw 未知字段合并回，往返无损。零运行时依赖。
+// World book import/export: the entries array (character_book form) and the entries object dictionary (ST export) are normalized uniformly;
+// export restores the ST-form entries array, merges raw unknown fields back, and round-trips losslessly. Zero runtime dependencies.
 
 import type { WorldBook, WorldEntry } from "./types.ts";
 
@@ -21,7 +21,7 @@ function fail(reason: string): Error {
   return new Error(`normalizeWorldBook: ${reason}`);
 }
 
-/** 按别名顺序取第一个非 undefined 值。 */
+/** Take the first non-undefined value in alias order. */
 function pick(source: Record<string, any>, aliases: string[]): any {
   for (const alias of aliases) {
     if (source[alias] !== undefined) return source[alias];
@@ -52,15 +52,15 @@ function toNumberOrUndefined(value: unknown): number | undefined {
 }
 
 function normalizeEntry(rawEntry: unknown, index: number): WorldEntry {
-  if (!isPlainObject(rawEntry)) throw fail(`entries[${index}] 不是对象`);
+  if (!isPlainObject(rawEntry)) throw fail(`entries[${index}] is not an object`);
   const raw = deepClone(rawEntry);
 
   const idValue = pick(raw, ["id", "uid"]);
   const nameValue = pick(raw, ["name", "comment"]);
   const disableValue = pick(raw, ["disable", "disabled"]);
   const enabledValue = raw.enabled;
-  // ST character_book 形态把 selectiveLogic/case_sensitive/scan_depth 放在条目 extensions 里
-  // （官方默认卡实测），顶层缺失时从 extensions 兜底读，否则副键逻辑会被静默忽略。
+  // The ST character_book form puts selectiveLogic/case_sensitive/scan_depth in the entry's extensions
+  // (verified against the official default card); when missing at the top level, fall back to reading extensions, or the secondary-key logic would be silently ignored.
   const ext = isPlainObject(raw.extensions) ? raw.extensions : {};
   const scanDepth = toNumberOrUndefined(pick(raw, ["scanDepth", "scan_depth"]) ?? pick(ext, ["scanDepth", "scan_depth"]));
   const priority = toNumberOrUndefined(raw.priority);
@@ -83,20 +83,20 @@ function normalizeEntry(rawEntry: unknown, index: number): WorldEntry {
     extensions: isPlainObject(raw.extensions) ? deepClone(raw.extensions) : {},
     raw,
   };
-  if (typeof nameValue === "string") entry.name = nameValue; // 空串也保留，导出往返无损
+  if (typeof nameValue === "string") entry.name = nameValue; // keep even the empty string, for lossless export round-trip
   if (scanDepth !== undefined) entry.scanDepth = scanDepth;
   if (priority !== undefined) entry.priority = priority;
   return entry;
 }
 
 /**
- * 规范化世界书。支持：
- * - character_book 形态：{ name, scan_depth, token_budget, recursive_scanning, extensions, entries: [...] }
- * - ST 导出形态：{ entries: { "0": {...}, "1": {...} } }（字典按数值键排序）
- * - { character_book: {...} } 包裹、entries 数组的 ST 条目、条目数组本身
- * 字段别名 key/keys、keysecondary/secondary_keys、disable/enabled、order/insertion_order、
- * selectiveLogic/selective_logic、caseSensitive/case_sensitive、scanDepth/scan_depth 统一；
- * 未知字段保留在 raw 中。
+ * Normalize a world book. Supports:
+ * - character_book form: { name, scan_depth, token_budget, recursive_scanning, extensions, entries: [...] }
+ * - ST export form: { entries: { "0": {...}, "1": {...} } } (dictionary sorted by numeric key)
+ * - a { character_book: {...} } wrapper, ST entries in an entries array, or the entry array itself
+ * Field aliases key/keys, keysecondary/secondary_keys, disable/enabled, order/insertion_order,
+ * selectiveLogic/selective_logic, caseSensitive/case_sensitive, and scanDepth/scan_depth are unified;
+ * unknown fields are kept in raw.
  */
 export function normalizeWorldBook(input: object): WorldBook {
   let source: unknown = input;
@@ -104,7 +104,7 @@ export function normalizeWorldBook(input: object): WorldBook {
     source = source.character_book;
   }
   if (Array.isArray(source)) source = { entries: source };
-  if (!isPlainObject(source)) throw fail("世界书不是对象");
+  if (!isPlainObject(source)) throw fail("world book is not an object");
 
   const rawEntries = source.entries;
   let entryList: unknown[];
@@ -119,7 +119,7 @@ export function normalizeWorldBook(input: object): WorldBook {
     });
     entryList = keys.map((k) => rawEntries[k]);
   } else {
-    throw fail("entries 缺失或既不是数组也不是对象字典");
+    throw fail("entries is missing or is neither an array nor an object dictionary");
   }
 
   const book: WorldBook = {
@@ -138,20 +138,20 @@ export function normalizeWorldBook(input: object): WorldBook {
 }
 
 /**
- * 把规范化值写回目标对象：raw 里已有的别名键全部同步更新（保持原形态往返无损），
- * 一个别名都不存在时写 canonical 键。value 为 undefined 时不写新键（已有键则删除以反映清除）。
+ * Write a normalized value back into the target object: every alias key already present in raw is updated in sync (keeping the original form for a lossless round-trip);
+ * when no alias exists, the canonical key is written. When value is undefined no new key is written (existing keys are deleted to reflect the clearing).
  */
 function writeBack(target: Record<string, any>, aliases: string[], canonical: string, value: any, defaultValue?: any): void {
   const present = aliases.filter((alias) => alias in target);
   if (present.length === 0) {
-    // 原条目没有这个字段且规范化值就是默认值时不注入新键：
-    // 真实卡（ST character_book / 社区世界书）普遍省略 selectiveLogic/caseSensitive 等，
-    // 注入默认值会让导出与原文件不等，破坏往返无损。
+    // When the original entry lacks this field and the normalized value is just the default, do not inject a new key:
+    // real cards (ST character_book / community world books) commonly omit selectiveLogic/caseSensitive etc.,
+    // and injecting defaults would make the export differ from the original file, breaking the lossless round-trip.
     if (value !== undefined && value !== defaultValue) target[canonical] = deepClone(value);
     return;
   }
-  // raw 为 null 且规范化值就是默认值（如 ST 的 scanDepth/caseSensitive: null）时保留 null，往返无损；
-  // raw 为具体值而规范化值被清除（undefined）时才删除。
+  // When raw is null and the normalized value is just the default (e.g. ST's scanDepth/caseSensitive: null), keep null for a lossless round-trip;
+  // only delete when raw held a concrete value and the normalized value was cleared (undefined).
   if (value === undefined || value === defaultValue) {
     if (present.every((alias) => target[alias] === null || target[alias] === undefined)) return;
     if (value === undefined) {
@@ -163,8 +163,8 @@ function writeBack(target: Record<string, any>, aliases: string[], canonical: st
 }
 
 /**
- * 同 writeBack，但顶层无此字段而 extensions 里有时（ST character_book 形态），
- * 写回 extensions 的原键，不在顶层注入重复字段。
+ * Like writeBack, but when the field is absent at the top level and present in extensions (the ST character_book form),
+ * write back to the original key in extensions instead of injecting a duplicate field at the top level.
  */
 function writeBackExtAware(target: Record<string, any>, aliases: string[], canonical: string, value: any, defaultValue?: any): void {
   const topPresent = aliases.some((alias) => alias in target);
@@ -180,12 +180,12 @@ function writeBackExtAware(target: Record<string, any>, aliases: string[], canon
 
 function exportEntry(entry: WorldEntry): Record<string, any> {
   const out: Record<string, any> = isPlainObject(entry.raw) ? deepClone(entry.raw) : {};
-  // 先同步 extensions，后面的 writeBackExtAware 才能把规范化字段写回 extensions 原键
+  // Sync extensions first, so the writeBackExtAware calls below can write normalized fields back to the original extensions keys
   if (isPlainObject(entry.extensions) && (Object.keys(entry.extensions).length > 0 || ("extensions" in out && out.extensions !== null))) {
     out.extensions = deepClone(entry.extensions);
   }
 
-  // id：raw 有 uid 写 uid（数值 id 还原为数值），有 id 写 id；都没有时数值 id 写 uid，否则写 id
+  // id: if raw has uid write uid (restoring a numeric id as a number), if it has id write id; with neither, a numeric id writes uid, otherwise id
   if ("uid" in out || "id" in out) {
     if ("uid" in out) out.uid = /^-?\d+$/.test(entry.id) ? Number(entry.id) : entry.id;
     if ("id" in out) out.id = /^-?\d+$/.test(entry.id) && typeof out.id === "number" ? Number(entry.id) : entry.id;
@@ -202,7 +202,7 @@ function exportEntry(entry: WorldEntry): Record<string, any> {
   writeBackExtAware(out, ["selectiveLogic", "selective_logic"], "selectiveLogic", entry.selectiveLogic, 0);
   writeBack(out, ["content"], "content", entry.content, "");
   writeBack(out, ["constant"], "constant", entry.constant, false);
-  // enabled 与 disable 互为反义：raw 有哪个同步哪个（null 且为默认启用时保留 null）；都没有写 ST 的 disable
+  // enabled and disable are antonyms: sync whichever raw has (keeping null when it means the default enabled); with neither, write ST's disable
   if ("enabled" in out && !(out.enabled === null && entry.enabled)) out.enabled = entry.enabled;
   if ("disable" in out && !(out.disable === null && entry.enabled)) out.disable = !entry.enabled;
   if ("disabled" in out && !(out.disabled === null && entry.enabled)) out.disabled = !entry.enabled;
@@ -216,12 +216,12 @@ function exportEntry(entry: WorldEntry): Record<string, any> {
 }
 
 /**
- * 导出 ST 形态世界书：entries 为数组，raw 未知字段合并回，
- * 规范化字段按 raw 原有别名形态写回，保证导入→导出往返无损。
+ * Export an ST-form world book: entries as an array, raw unknown fields merged back,
+ * normalized fields written back in raw's original alias form, so import -> export round-trips losslessly.
  */
 export function exportWorldBook(book: WorldBook): object {
   if (!isPlainObject(book) || !Array.isArray(book.entries)) {
-    throw new Error("exportWorldBook: book.entries 缺失或不是数组");
+    throw new Error("exportWorldBook: book.entries is missing or is not an array");
   }
   const out: Record<string, any> = isPlainObject(book.raw) ? deepClone(book.raw) : {};
   delete out.character_book;
@@ -233,8 +233,8 @@ export function exportWorldBook(book: WorldBook): object {
     out.extensions = deepClone(book.extensions);
   }
   const exported = book.entries.map((entry) => exportEntry(entry));
-  // 保留原形态：ST 导出是 entries 对象字典，character_book 是数组；
-  // 形态互转虽都能被酒馆导入，但往返无损要求原样还原。
+  // Keep the original form: an ST export is an entries object dictionary, character_book is an array;
+  // although tavern can import either form, a lossless round-trip requires restoring it as-is.
   if (isPlainObject(book.raw?.entries)) {
     const dict: Record<string, any> = {};
     book.entries.forEach((entry, i) => {

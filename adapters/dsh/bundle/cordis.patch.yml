@@ -1,11 +1,11 @@
-# rally-novel dsh bundle 分发草案（package.json dsh.bundle 指向本文件）。
-# 依据 2026-12-12 线上旧版 fork 文档：profile 叠加 bundle + 用户 cordis.patch.yml 分层。
-# 待维护者本地最新版推送后复核字段名与挂载语法；逻辑层不依赖本文件。
+# rally-novel dsh bundle distribution draft (package.json dsh.bundle points at this file).
+# Based on the older online fork docs as of 2026-12-12: profile layers bundles + the user's cordis.patch.yml.
+# Field names and mount syntax to be re-verified once the maintainer pushes the latest local version; the logic layer does not depend on this file.
 plugins:
   - name: "@rally/novel/adapters/dsh"
     entry: "dist/adapters/dsh/index.js"
     config:
-      # 小说项目目录（纯文本项目：一章一 Markdown + bible/ + 台账 JSON）
+      # Novel project directory (plain-text project: one Markdown file per chapter + bible/ + ledger JSON)
       projectDir: "./novel-project"
       worldBudgetTokens: 2048
 skills:

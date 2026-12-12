@@ -1,4 +1,4 @@
-// engine 组装引擎汇总导出。
+// engine (assembly engine) barrel export.
 export { assemble, estimateTokens, formatPreview } from "./assemble.ts";
 export type {
   AssembleDropped,

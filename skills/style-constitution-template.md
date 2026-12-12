@@ -1,30 +1,32 @@
-# 文风宪法模板
+# Style constitution template （文风宪法模板）
 
-复制到项目 `bible/style.md` 后按作品填写。常驻层只放规则与索引，设定本体不进常驻层。
+Copy to the project's `bible/style.md`, then fill in per work. The resident layer holds only rules and indexes; settings themselves do not enter the resident layer.
 
-## 叙事
+## Narrative
 
-- 视角：（如第三人称限知，跟随主角）/ 时态：
-- 章节字数目标：；段落长度：；对白占比：
+- Point of view: (e.g. third-person limited, following the protagonist) / Tense:
+- Chapter length target: ; paragraph length: ; dialogue share:
 
-## 语言
+## Language
 
-- 句式：（如短句优先，少用副词与成语堆叠）
-- 禁用词/句式：（如「不禁」「竟然」「仿佛」每章至多一次）
-- 专名与称呼：以台账/词表为准，新专名先登记后使用
+- Sentence style: (e.g. short sentences preferred, sparing use of adverbs and stacked idioms)
+- Banned words/constructions: (e.g. 「不禁」「竟然」「仿佛」 at most once per chapter)
+- Proper nouns and forms of address: follow the ledger/glossary; register new proper nouns before using them
 
-## 人物声音
+Chinese scenario notes （中文写作场景）: 中文网文常见病——成语堆叠、副词滥用、「不禁/竟然/仿佛」高频复读、称呼前后不一致；把本作品的禁用词与称呼表写死在这里，审校按此查。
 
-- （人物名）：说话特征、口头禅、绝不会说的话
-- （人物名）：
+## Character voices
 
-## 节奏
+- (character name): speech traits, catchphrases, things they would never say
+- (character name):
 
-- 每章一个主推进目标；章末留钩子但不硬断
-- 信息释放：揭晓前至少一次暗示；禁止揭晓项见大纲 forbiddenReveals
+## Pacing
 
-## 红线
+- One main advancement goal per chapter; end the chapter on a hook, but not a hard cut
+- Information release: at least one hint before a reveal; forbidden reveals are listed in the outline's forbiddenReveals
 
-- 人物不得说出其不知情的信息
-- 不复述摘要/brief；不整段重复既往章节
-- 动态脚本/变量宏不进正文
+## Red lines
+
+- Characters must not state information they do not know
+- Do not restate the summary/brief; do not repeat whole paragraphs from earlier chapters
+- Dynamic scripts (MVU)/variable macros do not enter the text
