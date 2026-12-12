@@ -2,6 +2,7 @@ import { canTransitionCharacter, canTransitionForeshadow, validateLedger } from 
 import type { NovelProject } from "./project.ts";
 import { getChapter, saveProject } from "./project.ts";
 import type { FactChange, FactExtractor, Issue, Ledger, Proposal } from "./types.ts";
+import { reviewChapter, reviewIssues } from "./review.ts";
 
 const clone = <T>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
@@ -78,6 +79,12 @@ export function validateProposal(p: NovelProject, chapter: number, changes: Fact
   const draft = clone(p.ledger);
   for (const ch of changes) applyChange(draft, chapter, ch, issues);
   issues.push(...reviewConsistency(draft, chapter));
+  // 审校门禁并入：正文级确定性检查（知情泄漏/禁止揭晓/专名/重复段落）。
+  // 本章提议新增知情视为已获知，避免「刚学会就说出口」误报。
+  const extraKnowledge = changes
+    .filter((c): c is Extract<FactChange, { kind: "character.knowledge" }> => c.kind === "character.knowledge")
+    .map(c => ({ characterId: c.characterId, fact: c.fact }));
+  issues.push(...reviewIssues(reviewChapter(p, chapter, { extraKnowledge })));
   return issues;
 }
 /** 写后 commit 提议：只登记 proposal，不改 canon、不落盘台账。 */

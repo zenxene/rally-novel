@@ -3,3 +3,5 @@
 export type { CharacterCard, DynamicFinding, ParseCardResult, WorldBook, WorldEntry } from "./types.ts";
 export { parseCharacterCard, exportCharacterCardJson, exportCharacterCardPng, detectDynamicContent } from "./card.ts";
 export { normalizeWorldBook, exportWorldBook } from "./worldbook.ts";
+export { parsePreset, presetToAssemblySlots, exportPreset } from "./preset.ts";
+export type { Preset, PresetSlot, AssemblySlot } from "./preset.ts";

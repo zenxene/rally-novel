@@ -11,6 +11,7 @@
 | `mvu-ejs-card.json` | 自制，形态参考 MVU（MagVarUpdate）+ EJS 变量卡通行结构 | — | regex_scripts、tavern_helper 脚本、[initvar] 禁用条目、{{getvar}} 宏、EJS 模板；只登记不执行 |
 | `large-world-150.json` | 自制生成 | — | 150 条 ST 字典形态，链式递归（地点NNN 邻岛引用），测预算/递归/性能 |
 | `chinese-dense-world.json` | 自制生成 | — | 30 条中文关键词密集条目，测子串触发 |
+| `sample-preset.json` | 自制，形态对齐 SillyTavern 预设（prompts + prompt_order） | — | marker 槽位、injection 槽位、停用槽位、采样参数、未知顶层字段、{{getvar}} 动态登记 |
 
 ## 只做本地验证、不入库的真实样本
 

@@ -5,3 +5,5 @@ export * from "./project.ts";
 export * from "./summary.ts";
 export * from "./brief.ts";
 export * from "./commit.ts";
+export * from "./review.ts";
+export * from "./bundle.ts";
